@@ -6,7 +6,7 @@
   const ROOT_ID = 'vdx-root';
   const NIV_ORD = ['bronze', 'argent', 'or', 'legende'];
   const NIV_LAB = { bronze: 'BRONZE', argent: 'ARGENT', or: 'OR', legende: 'LÉGENDE' };
-  const RANGS = [[0, 'Recrue'], [10, 'Remplaçant'], [20, 'Titulaire'], [35, 'Cadre'], [50, 'Capitaine'], [60, 'Légende du club']];
+  const RANGS = [[0, 'Recrue'], [10, 'Espoir'], [20, 'Titulaire'], [35, 'Cadre'], [50, 'Capitaine'], [60, 'Légende du club']];
   let CAT = null, ICO = null, CAL = null, loadErr = false;
   const ui = { joueur: null, closed: {}, sel: null, lastFocus: null, view: 'profil' };
   try { ui.joueur = localStorage.getItem('vdx-joueur'); } catch (e) { /* stockage indisponible */ }
