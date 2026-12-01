@@ -23,7 +23,8 @@
   "Lisieux": "V.B.C. ATHLETIQUE LEXOVIEN",
   "Caen VB3": "CAEN VOLLEY-BALL 3",
   "Coutances": "SPORTING CLUB COUTANCAIS",
-  "Hérouville Saint Clair": "VOLLEY CLUB HEROUVILLE 2"
+  "Hérouville Saint Clair": "VOLLEY CLUB HEROUVILLE 2",
+  "Caen la Mer": "CAEN LA MER VOLLEY"
  },
  "classement": [
   {
@@ -320,7 +321,23 @@
    "date": "2026-11-28",
    "heure": "21:00",
    "lieu": "exterieur",
-   "adversaire": "CAEN LA MER VOLLEY"
+   "adversaire": "CAEN LA MER VOLLEY",
+   "sets_nous": 0,
+   "sets_eux": 3,
+   "scores_sets": [
+    [
+     11,
+     25
+    ],
+    [
+     17,
+     25
+    ],
+    [
+     21,
+     25
+    ]
+   ]
   },
   {
    "journee": 9,

@@ -365,6 +365,79 @@
      "axe": "Sécuriser son service pour garder la pression sans offrir de points."
     }
    ]
+  },
+  {
+   "match_id": 7,
+   "adversaire": "Caen la Mer",
+   "date": "2026-11-28",
+   "genere_le": "2026-12-01",
+   "masque": false,
+   "titre": "Contre le leader : un mur au filet et des sets de plus en plus serrés",
+   "equipe": [
+    "Défaite 0–3 chez Caen la Mer (11–25, 17–25, 21–25), qui arrivait 1er de la poule. Un départ difficile, puis on s'est rapproché à chaque set.",
+    "Le bloc a été le grand point positif : 7,0 ballons bloqués ou touchés par set, notre meilleur chiffre depuis qu'on suit cette stat.",
+    "Bilan points et fautes : 25 points marqués pour 23 fautes, soit 1,1 point par faute (contre 1,6 avant). On reste au-dessus de un : même contre le leader, on a marqué plus qu'on n'a donné.",
+    "En défense, on a eu plus de mal : 46 % des ballons défendus n'ont pas pu être rattrapés, contre 30 % avant."
+   ],
+   "points_forts": [
+    "Un vrai mur au filet : 7,0 blocs par set, contre 4,8 sur les matchs d'avant.",
+    "Toujours plus de points marqués que de fautes (1,1 point par faute), face à l'équipe en tête.",
+    "Une équipe qui s'accroche : l'écart s'est réduit set après set."
+   ],
+   "saison": [
+    "Le bloc monte en puissance : 3,3 par set à Coutances, 4,3 contre Hérouville, puis 7,0 cette fois.",
+    "Notre bilan points et fautes reste positif à chaque match de la saison : de 1,4 contre Hérouville à 1,1 contre le leader.",
+    "Prochain rendez-vous samedi, à la maison, contre Hainneville 2."
+   ],
+   "focus": {
+    "titre": "Garder le ballon en vie en défense",
+    "pourquoi": "Contre une équipe qui frappe fort, beaucoup de ballons défendus nous ont échappé : 46 % de défenses manquées, contre 30 % avant, et 28 % de défenses qui arrivent bien au passeur (contre 41 %). C'est notre chiffre le plus bas de la saison en défense : un ballon remonté, c'est une chance de marquer.",
+    "exercice": "Défense sur attaques de l'entraîneur : il frappe depuis une table, de l'autre côté du filet, en variant la force et les zones. Les défenseurs sont bas, prêts, et visent un ballon haut au centre du terrain. On compte les ballons remontés et jouables ; à chaque série, l'équipe essaie de battre son record."
+   },
+   "joueurs": [
+    {
+     "joueur": "Baptiste",
+     "super_pouvoir": "L'attaque en feu",
+     "point_fort": "32 % de ses attaques ont marqué (contre 19 % avant), avec très peu de fautes (5 %). Et au filet : 1,3 blocs par set.",
+     "axe": "Rester bas et prêt en défense pour remonter les ballons frappés fort."
+    },
+    {
+     "joueur": "Lysandre",
+     "super_pouvoir": "Le rempart en défense",
+     "point_fort": "Presque tout ce qu'il a défendu est resté jouable : 93 % (contre 75 % avant). En attaque, 9 points marqués.",
+     "axe": "Retrouver un service sûr qui garde la pression sur l'adversaire."
+    },
+    {
+     "joueur": "Nico",
+     "super_pouvoir": "Le service sans fausse note",
+     "point_fort": "Aucun service perdu (0 % de fautes), et du travail au filet : 1,3 blocs par set (contre 0,5 avant), dont un point au bloc.",
+     "axe": "Se placer tôt en défense pour garder les ballons en jeu."
+    },
+    {
+     "joueur": "Olivier",
+     "super_pouvoir": "Zéro cadeau",
+     "point_fort": "Aucune faute directe de tout le match, et un ballon touché au bloc.",
+     "axe": "Aller chercher plus de ballons en défense pour les rendre jouables."
+    },
+    {
+     "joueur": "Théophane",
+     "super_pouvoir": "Les mains au filet",
+     "point_fort": "1,7 blocs par set (contre 0,9 avant), et une réception solide sur beaucoup de ballons : seulement 7 % de réceptions manquées.",
+     "axe": "En attaque, chercher la zone libre plutôt que de forcer la frappe."
+    },
+    {
+     "joueur": "Tony",
+     "super_pouvoir": "Une réception sans trou",
+     "point_fort": "Aucune réception manquée (0 %), et 33 % de ses réceptions arrivent parfaitement au passeur.",
+     "axe": "Viser la zone libre en attaque pour garder le ballon dans le terrain."
+    },
+    {
+     "joueur": "Vasiliy",
+     "super_pouvoir": "Le service qui fait mal",
+     "point_fort": "La moitié de ses services ont mis Caen la Mer en difficulté (50 %, contre 19 % avant), sans aucune faute. Et au filet : 1,5 blocs par set.",
+     "axe": "Varier ses attaques face au bloc : placer, feinter, jouer les mains vers l'extérieur."
+    }
+   ]
   }
  ]
 }
