@@ -8,7 +8,7 @@
   const NIV_LAB = { bronze: 'BRONZE', argent: 'ARGENT', or: 'OR', legende: 'LÉGENDE' };
   const RANGS = [[0, 'Recrue'], [10, 'Remplaçant'], [20, 'Titulaire'], [35, 'Cadre'], [50, 'Capitaine'], [60, 'Légende du club']];
   let CAT = null, ICO = null, CAL = null, loadErr = false;
-  const ui = { joueur: null, closed: {}, sel: null, lastFocus: null };
+  const ui = { joueur: null, closed: {}, sel: null, lastFocus: null, view: 'profil' };
   try { ui.joueur = localStorage.getItem('vdx-joueur'); } catch (e) { /* stockage indisponible */ }
 
   Promise.all([
@@ -231,6 +231,19 @@
     let h = '<div class="vdx">';
     h += '<div class="vdx-top"><div class="vdx-logo">VOLLEYDEX</div><label class="vdx-pick">Joueur <select id="vdx-sel">' +
       joueurs.map((j) => '<option' + (j === J ? ' selected' : '') + '>' + esc(j) + '</option>').join('') + '</select></label></div>';
+    h += '<div class="vdx-views" role="tablist" aria-label="Vue du Volleydex">' +
+      [['profil', 'MON VOLLEYDEX'], ['classement', 'CLASSEMENT']].map(([v, l]) => '<button type="button" role="tab" class="vdx-view" data-v="' + v + '" aria-selected="' + (ui.view === v) + '">' + l + '</button>').join('') + '</div>';
+    if (ui.view === 'classement') {
+      h += rankingHTML(season, joueurs, J, total) + '</div>';
+      root.innerHTML = h;
+      bindCommon(root);
+      root.querySelectorAll('.vdx-rk').forEach((b) => b.addEventListener('click', () => {
+        ui.joueur = b.dataset.j; ui.view = 'profil';
+        try { localStorage.setItem('vdx-joueur', ui.joueur); } catch (er) { /* rien */ }
+        render(); const r = document.getElementById(ROOT_ID); if (r) r.scrollIntoView({ block: 'start' });
+      }));
+      return;
+    }
     h += '<div class="vdx-layout"><div class="vdx-side">';
     h += '<div class="vdx-id"><div class="vdx-av" aria-hidden="true">' + esc(J.charAt(0).toUpperCase()) + '</div><div><div class="vdx-name">' + esc(J.toUpperCase()) + '</div>' +
       '<div class="vdx-rank">Rang <b>' + rang + '</b>' + (next ? ' · prochain rang à ' + next[0] : '') + ' · ' + nbM + ' match' + (nbM > 1 ? 's' : '') + '</div></div></div>';
@@ -250,16 +263,51 @@
     h += '</div></div></div>';
     root.innerHTML = h;
 
-    root.querySelector('#vdx-sel').addEventListener('change', (e) => {
-      ui.joueur = e.target.value;
-      try { localStorage.setItem('vdx-joueur', ui.joueur); } catch (er) { /* rien */ }
-      render();
-    });
+    bindCommon(root);
     root.querySelectorAll('.vdx-wbtn').forEach((b) => b.addEventListener('click', () => {
       ui.closed[b.dataset.w] = !ui.closed[b.dataset.w]; render();
       const nb = document.querySelector('.vdx-wbtn[data-w="' + b.dataset.w + '"]'); if (nb) nb.focus();
     }));
     root.querySelectorAll('.vdx-row').forEach((b) => b.addEventListener('click', () => openSheet(b.dataset.q, b)));
+  }
+
+  function bindCommon(root) {
+    root.querySelector('#vdx-sel').addEventListener('change', (e) => {
+      ui.joueur = e.target.value;
+      try { localStorage.setItem('vdx-joueur', ui.joueur); } catch (er) { /* rien */ }
+      render();
+    });
+    root.querySelectorAll('.vdx-view').forEach((b) => b.addEventListener('click', () => {
+      ui.view = b.dataset.v; render();
+      const nb = document.querySelector('.vdx-view[data-v="' + ui.view + '"]'); if (nb) nb.focus();
+    }));
+  }
+
+  /* ---------- classement en nombre de trophées ---------- */
+  function rankingHTML(season, joueurs, J, total) {
+    const L = joueurs.map((j) => {
+      const Q = quests(season, j), done = Q.filter((q) => q.done);
+      const last = done.reduce((a, q) => (!a || new Date(q.quand.date) > new Date(a.quand.date) ? q : a), null);
+      return { j, n: done.length, tiers: NIV_ORD.map((n) => done.filter((q) => q.t.niveau === n).length),
+        lastDate: last ? last.quand.date : '', matchs: season.filter((M) => M.J[j]).length };
+    }).sort((a, b) => b.n - a.n || b.tiers[3] - a.tiers[3] || b.tiers[2] - a.tiers[2] || b.tiers[1] - a.tiers[1] || a.j.localeCompare(b.j, 'fr'));
+    let rank = 0, prev = null;
+    L.forEach((x, k) => { if (x.n !== prev) { rank = k + 1; prev = x.n; } x.rank = rank; });
+    const team = L.reduce((a, x) => a + x.n, 0);
+    const medal = { 1: 'var(--or)', 2: 'var(--argent)', 3: 'var(--bronze)' };
+    let h = '<div class="vdx-rank-wrap"><h2 class="vdx-h2" style="margin-top:20px">▶ CLASSEMENT DES TROPHÉES</h2>' +
+      '<p class="vdx-rk-note">Ensemble, l’équipe a déjà débloqué <b>' + team + '</b> trophées. Touche un joueur pour ouvrir son Volleydex.</p><ol class="vdx-rk-list">';
+    L.forEach((x) => {
+      const me = x.j === J;
+      h += '<li><button type="button" class="vdx-rk' + (me ? ' is-me' : '') + '" data-j="' + esc(x.j) + '">' +
+        '<span class="vdx-rk-pos" style="color:' + (medal[x.rank] || 'var(--mut)') + '">' + x.rank + '</span>' +
+        '<span class="vdx-rk-av" aria-hidden="true">' + esc(x.j.charAt(0).toUpperCase()) + '</span>' +
+        '<span class="vdx-rk-body"><span class="vdx-rk-l1"><b>' + esc(x.j) + '</b><span class="vdx-rk-n">' + x.n + '<small> / ' + total + '</small></span></span>' +
+        '<span class="vdx-bar"><i style="width:' + Math.round(100 * x.n / total) + '%"></i></span>' +
+        '<span class="vdx-rk-tiers">' + NIV_ORD.map((n, k) => '<span><i style="background:' + col(n) + '"></i>' + x.tiers[k] + '</span>').join('') +
+        '<span class="vdx-rk-m">' + x.matchs + ' match' + (x.matchs > 1 ? 's' : '') + '</span></span></span></button></li>';
+    });
+    return h + '</ol><p class="vdx-credit">À égalité de trophées, le classement départage par le nombre de trophées légende, puis or, puis argent.</p></div>';
   }
 
   /* ---------- fiche d'une quête ---------- */

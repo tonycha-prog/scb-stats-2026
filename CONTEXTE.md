@@ -42,6 +42,7 @@ Le dépôt GitHub `tonycha-prog/scb-stats-2026` est publié automatiquement par 
 - « Mieux classé » : rang de l'adversaire et le nôtre à la veille du match, champs `rang_adv` / `notre_rang` des matchs de `calendrier/ffvb.json` (sinon classement courant). Les remplir à chaque mise à jour du classement.
 - Seuils calibrés le 01/12/2026 sur 7 matchs + simulation de fin de saison : ~40 % des trophées aujourd'hui pour les plus actifs, 47 à 75 % en fin de saison. Si c'est trop facile, ajouter des niveaux « légende » aux familles qui s'arrêtent à l'or.
 - Choix de Tony : style arcade, noms ludiques puis accomplissement, fiche (popup) avec missions d'entraînement, trophées collectifs pour tous les présents.
+- Vue « Classement » (demandée par Tony le 01/12/2026) : joueurs classés par nombre de trophées, égalités départagées par légende, or, argent. C'est la seule exception voulue à la règle « ne jamais comparer deux joueurs » ; elle ne s'applique pas aux comptes rendus.
 
 ## Définitions des indicateurs (identiques en JS et en Python)
 

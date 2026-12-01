@@ -79,3 +79,26 @@
 .vdx-ex{font-size:14px;line-height:1.45;margin-top:8px}
 .vdx-ex b{color:var(--gold)}
 .vdx-back{all:unset;cursor:pointer;box-sizing:border-box;width:100%;min-height:48px;margin-top:18px;display:flex;align-items:center;justify-content:center;background:var(--gold);color:var(--bg);font-family:var(--px);font-size:10px}
+/* vues et classement */
+.vdx-views{display:flex;gap:6px;margin-top:18px;flex-wrap:wrap}
+.vdx-view{all:unset;cursor:pointer;box-sizing:border-box;min-height:44px;padding:10px 14px;font-family:var(--px);font-size:10px;background:var(--panel);border:2px solid var(--line);color:var(--mut)}
+.vdx-view[aria-selected=true]{background:var(--cyan);border-color:var(--cyan);color:var(--bg)}
+.vdx-view:focus-visible,.vdx-rk:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+.vdx-rank-wrap{max-width:760px}
+.vdx-rk-note{font-size:14px;color:var(--mut);margin:0 0 14px}
+.vdx-rk-note b{color:var(--gold)}
+.vdx-rk-list{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:8px}
+.vdx-rk{all:unset;cursor:pointer;box-sizing:border-box;width:100%;display:flex;align-items:center;gap:12px;background:var(--panel);border:2px solid var(--line);padding:10px 12px}
+.vdx-rk:hover{border-color:var(--cyan)}
+.vdx-rk.is-me{border-color:var(--cyan);box-shadow:4px 4px 0 var(--pink)}
+.vdx-rk-pos{font-family:var(--px);font-size:16px;width:30px;text-align:center;flex:none}
+.vdx-rk-av{width:40px;height:40px;flex:none;background:var(--line);display:flex;align-items:center;justify-content:center;font-family:var(--px);font-size:14px;color:var(--cyan)}
+.vdx-rk-body{flex:1;min-width:0}
+.vdx-rk-l1{display:flex;justify-content:space-between;align-items:baseline;gap:8px}
+.vdx-rk-l1 b{font-size:15px}
+.vdx-rk-n{font-family:var(--px);font-size:13px;color:var(--cyan)}
+.vdx-rk-n small{font-size:9px;color:var(--mut)}
+.vdx-rk .vdx-bar i{background:var(--cyan)}
+.vdx-rk-tiers{display:flex;gap:12px;flex-wrap:wrap;margin-top:7px;font-size:12px;color:var(--mut);align-items:center}
+.vdx-rk-tiers i{display:inline-block;width:9px;height:9px;margin-right:4px}
+.vdx-rk-m{margin-left:auto}
