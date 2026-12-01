@@ -1,5 +1,5 @@
 {
- "maj_le": "2026-11-16",
+ "maj_le": "2026-12-01",
  "source": "https://www.ffvbbeach.org/ffvbapp/resu/vbspo_calendrier.php?saison=2026%2F2027&codent=LILBNV&poule=RMB&division=&tour=&calend=COMPLET&x=20&y=21",
  "competition": "Régionale 1 masculine · poule B",
  "saison": "2026/2027",
@@ -30,112 +30,112 @@
   {
    "rang": 1,
    "equipe": "CAEN LA MER VOLLEY",
-   "points": 15,
-   "joues": 5,
-   "gagnes": 5,
+   "points": 21,
+   "joues": 7,
+   "gagnes": 7,
    "perdus": 0,
-   "sets_pour": 15,
+   "sets_pour": 21,
    "sets_contre": 2
   },
   {
    "rang": 2,
-   "equipe": "V.B.C. ATHLETIQUE LEXOVIEN",
-   "points": 12,
-   "joues": 5,
-   "gagnes": 4,
-   "perdus": 1,
-   "sets_pour": 12,
-   "sets_contre": 3
+   "equipe": "SPORTING CLUB COUTANCAIS",
+   "points": 18,
+   "joues": 8,
+   "gagnes": 6,
+   "perdus": 2,
+   "sets_pour": 19,
+   "sets_contre": 9
   },
   {
    "rang": 3,
    "equipe": "VOLLEY CLUB HEROUVILLE 2",
-   "points": 12,
-   "joues": 5,
-   "gagnes": 4,
+   "points": 15,
+   "joues": 6,
+   "gagnes": 5,
    "perdus": 1,
-   "sets_pour": 12,
-   "sets_contre": 4
+   "sets_pour": 15,
+   "sets_contre": 5
   },
   {
    "rang": 4,
-   "equipe": "VBC FLERIEN",
-   "points": 12,
-   "joues": 6,
-   "gagnes": 4,
+   "equipe": "CAEN VOLLEY-BALL 3",
+   "points": 15,
+   "joues": 7,
+   "gagnes": 5,
    "perdus": 2,
-   "sets_pour": 14,
-   "sets_contre": 6
+   "sets_pour": 16,
+   "sets_contre": 8
   },
   {
    "rang": 5,
-   "equipe": "CAEN VOLLEY-BALL 3",
-   "points": 12,
-   "joues": 6,
-   "gagnes": 4,
-   "perdus": 2,
-   "sets_pour": 13,
-   "sets_contre": 7
+   "equipe": "VBC FLERIEN",
+   "points": 15,
+   "joues": 8,
+   "gagnes": 5,
+   "perdus": 3,
+   "sets_pour": 17,
+   "sets_contre": 10
   },
   {
    "rang": 6,
-   "equipe": "SPORTING CLUB COUTANCAIS",
+   "equipe": "V.B.C. ATHLETIQUE LEXOVIEN",
    "points": 12,
    "joues": 6,
    "gagnes": 4,
    "perdus": 2,
    "sets_pour": 13,
-   "sets_contre": 9
+   "sets_contre": 6
   },
   {
    "rang": 7,
    "equipe": "SPORTING CLUB DE BERNAY",
    "points": 5,
-   "joues": 5,
+   "joues": 7,
    "gagnes": 2,
-   "perdus": 3,
-   "sets_pour": 8,
-   "sets_contre": 12
+   "perdus": 5,
+   "sets_pour": 9,
+   "sets_contre": 18
   },
   {
    "rang": 8,
-   "equipe": "PATRONAGE LAIQUE GRANVILLE VOLLEY-BALL",
-   "points": 1,
-   "joues": 4,
-   "gagnes": 0,
-   "perdus": 4,
-   "sets_pour": 2,
-   "sets_contre": 12
+   "equipe": "SAINT-LO VOLLEY",
+   "points": 3,
+   "joues": 6,
+   "gagnes": 1,
+   "perdus": 5,
+   "sets_pour": 4,
+   "sets_contre": 16
   },
   {
    "rang": 9,
-   "equipe": "VOLLEY-BALL DES GREVES",
-   "points": 0,
-   "joues": 2,
-   "gagnes": 0,
-   "perdus": 2,
-   "sets_pour": 1,
-   "sets_contre": 6
-  },
-  {
-   "rang": 10,
-   "equipe": "SAINT-LO VOLLEY",
-   "points": 0,
+   "equipe": "PATRONAGE LAIQUE GRANVILLE VOLLEY-BALL",
+   "points": 1,
    "joues": 5,
    "gagnes": 0,
    "perdus": 5,
-   "sets_pour": 1,
+   "sets_pour": 2,
    "sets_contre": 15
+  },
+  {
+   "rang": 10,
+   "equipe": "VOLLEY-BALL DES GREVES",
+   "points": 0,
+   "joues": 3,
+   "gagnes": 0,
+   "perdus": 3,
+   "sets_pour": 1,
+   "sets_contre": 9
   },
   {
    "rang": 11,
    "equipe": "AS HAINNEVILLAISE VOLLEY 2",
    "points": 0,
-   "joues": 5,
+   "joues": 7,
    "gagnes": 0,
-   "perdus": 5,
-   "sets_pour": 0,
-   "sets_contre": 15
+   "perdus": 7,
+   "sets_pour": 2,
+   "sets_contre": 21
   }
  ],
  "matchs": [
@@ -205,7 +205,9 @@
      27,
      25
     ]
-   ]
+   ],
+   "rang_adv": 11,
+   "notre_rang": 6
   },
   {
    "journee": 4,
@@ -229,7 +231,9 @@
      13,
      25
     ]
-   ]
+   ],
+   "rang_adv": 4,
+   "notre_rang": 5
   },
   {
    "journee": 5,
@@ -257,7 +261,9 @@
      32,
      34
     ]
-   ]
+   ],
+   "rang_adv": 5,
+   "notre_rang": 7
   },
   {
    "journee": 6,
@@ -285,7 +291,9 @@
     ]
    ],
    "sets_nous": 1,
-   "sets_eux": 3
+   "sets_eux": 3,
+   "rang_adv": 6,
+   "notre_rang": 7
   },
   {
    "journee": 7,
@@ -313,7 +321,9 @@
      15,
      25
     ]
-   ]
+   ],
+   "rang_adv": 3,
+   "notre_rang": 7
   },
   {
    "journee": 8,
@@ -337,7 +347,9 @@
      21,
      25
     ]
-   ]
+   ],
+   "rang_adv": 1,
+   "notre_rang": 7
   },
   {
    "journee": 9,

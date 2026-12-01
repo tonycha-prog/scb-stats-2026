@@ -1,6 +1,7 @@
 <!doctype html>
 <html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>SCB – Tableau de bord de la saison</title>
+<link rel="stylesheet" href="volleydex/volleydex.css">
 <style>
 :root{color-scheme:light dark;
 --font-anthropic-sans:system-ui,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
@@ -170,6 +171,7 @@ html,body{margin:0;background:var(--color-bg);color:var(--color-fg);font-family:
     <button class="lx-tab" role="tab" data-tab="matches" aria-selected="false">Matchs</button>
     <button class="lx-tab" role="tab" data-tab="reports" aria-selected="false">Comptes rendus</button>
     <button class="lx-tab" role="tab" data-tab="raw" aria-selected="false">Stats brutes</button>
+    <button class="lx-tab" role="tab" data-tab="dex" aria-selected="false">Volleydex</button>
   </div>
 
   <section id="team" class="lx-sec">
@@ -331,6 +333,10 @@ html,body{margin:0;background:var(--color-bg);color:var(--color-fg);font-family:
     </div>
   </section>
 
+  <section id="dex" class="lx-sec" hidden>
+    <div id="vdx-root"></div>
+  </section>
+
   <section id="matches" class="lx-sec" hidden>
     <div class="lx-grid" id="lx-mcards" style="margin-bottom:var(--cds-gap-md)"></div>
     <div class="lx-card">
@@ -404,7 +410,7 @@ const dash = (() => {
     const rows = ss.map((r) => {
       const mm = M[r.match_id] || {}, s = S[r.match_id + '-' + r.set_no] || {};
       const { joueur_id, ...rest } = r;
-      return Object.assign({ match_id: r.match_id, date: mm.date, adversaire: mm.adversaire, set_no: r.set_no,
+      return Object.assign({ match_id: r.match_id, date: mm.date, adversaire: mm.adversaire, lieu: mm.lieu, set_no: r.set_no,
         resultat: s.resultat, score_equipe: s.score_equipe, score_adv: s.score_adv }, rest);
     }).sort((a, b) => a.match_id - b.match_id || a.set_no - b.set_no);
     dash.reload(rows);
@@ -1446,7 +1452,7 @@ const dash = (() => {
   }
 
   /* ---------- tabs and rendering ---------- */
-  const TABS = ['team', 'last', 'players', 'matches', 'reports', 'raw'];
+  const TABS = ['team', 'last', 'players', 'matches', 'reports', 'raw', 'dex'];
   const TAKE_M = [['serv_pression', 'services qui mettent l’adversaire en difficulté', 'pct', 1], ['att_marque', 'attaques qui marquent', 'pct', 1],
     ['att_fautes_pct', 'fautes d’attaque', 'pct', -1], ['att_contrees', 'attaques contrées', 'pct', -1], ['rec_reussie', 'réceptions réussies', 'pct', 1],
     ['def_ok', 'défenses ok', 'pct', 1], ['def_manquee', 'défenses manquées', 'pct', -1], ['fautes_set', 'fautes directes par set', 'dec', -1]];
@@ -1516,4 +1522,5 @@ const dash = (() => {
   });
 })();
 </script>
+<script src="volleydex/volleydex.js"></script>
 </body></html>

@@ -29,11 +29,19 @@ Le dépôt GitHub `tonycha-prog/scb-stats-2026` est publié automatiquement par 
 
 ## Dashboard (`index.html`)
 
-- d3 inline. Onglets : Équipe, Dernier match, Joueurs, Matchs, Comptes rendus, Stats brutes.
+- d3 inline. Onglets : Équipe, Dernier match, Joueurs, Matchs, Comptes rendus, Stats brutes, Volleydex.
 - **Aucune donnée en dur** : tout vient de la base. Si elle est injoignable, bandeau d'erreur (`#lx-down`) plutôt que des chiffres périmés. Le titre d'accroche (`drawTake`) est calculé.
 - Carte « Notre championnat » (classement, prochain match, liste dépliable « Tous nos matchs ») depuis `calendrier/ffvb.json`.
 - Indicateurs clés : coefficient points/fautes (`drawPF`, légende cliquable), blocs par set, tuiles.
 - Onglet Comptes rendus : historique, frise des focus d'entraînement, tableaux de comparaison avec les matchs précédents, super-pouvoirs. Onglet Joueurs : « Le palmarès de chacun ».
+
+## Volleydex (onglet de trophées, style arcade)
+
+- Fichiers : `volleydex/trophees.json` (catalogue : 68 trophées, 10 familles, seuils, fiches d'entraînement), `volleydex/icones.json` (une icône par trophée, game-icons.net, licence CC BY 3.0 : garder la mention en bas de l'onglet), `volleydex/volleydex.js` (calcul + affichage), `volleydex/volleydex.css`.
+- Tout est calculé à chaque chargement depuis `stats_par_set` (aucun trophée stocké). Présent à un match = au moins une ligne de stats dans ce match.
+- « Mieux classé » : rang de l'adversaire et le nôtre à la veille du match, champs `rang_adv` / `notre_rang` des matchs de `calendrier/ffvb.json` (sinon classement courant). Les remplir à chaque mise à jour du classement.
+- Seuils calibrés le 01/12/2026 sur 7 matchs + simulation de fin de saison : ~40 % des trophées aujourd'hui pour les plus actifs, 47 à 75 % en fin de saison. Si c'est trop facile, ajouter des niveaux « légende » aux familles qui s'arrêtent à l'or.
+- Choix de Tony : style arcade, noms ludiques puis accomplissement, fiche (popup) avec missions d'entraînement, trophées collectifs pour tous les présents.
 
 ## Définitions des indicateurs (identiques en JS et en Python)
 
@@ -59,7 +67,8 @@ Procédure complète et règles d'écriture : **`analyses/REGLES.md`**. En bref 
    - une seule définition des indicateurs partagée entre le dashboard et `faits.py` ;
    - vitesse de chargement (d3 et requêtes) ;
    - outillage de tests et de vérification.
-3. Classement FFVB : non mis à jour depuis le 16/11/2026 (site inaccessible depuis l'environnement de Claude) ; Tony peut renvoyer la page.
+3. Classement FFVB : mis à jour le 01/12/2026, avec le rang des deux équipes à la veille de chacun de nos matchs (recalculé depuis tous les résultats de la poule).
+4. Volleydex : afficher dans les comptes rendus les trophées débloqués pendant le match (à ajouter dans `faits.py`).
 
 ## Pour une nouvelle conversation avec Claude
 

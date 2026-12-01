@@ -1,0 +1,1367 @@
+{
+ "version": 1,
+ "saison": "2026/2027",
+ "notes": {
+  "present": "Un joueur est présent à un match s'il a au moins une ligne de stats dans ce match.",
+  "mieux_classe": "Adversaire classé devant nous au moment du match : rangs lus dans calendrier/ffvb.json (champs rang_adv et notre_rang du match s'ils existent, sinon classement courant).",
+  "serie": "Une série se compte sur les matchs joués par le joueur, dans l'ordre : une absence ne casse pas la série, un match où la condition n'est pas remplie la casse.",
+  "blocs": "blocs = points au bloc + ballons touchés au bloc ; ne compte qu'à partir du match 4 (stat suivie depuis).",
+  "niveaux": "bronze (accessible tôt), argent (il faut s'y mettre), or (belle saison), legende (rare)"
+ },
+ "familles": [
+  {
+   "id": "fidelite",
+   "nom": "Fidélité",
+   "description": "Être là, match après match."
+  },
+  {
+   "id": "victoires",
+   "nom": "Victoires",
+   "description": "Les matchs gagnés ensemble (présent au match)."
+  },
+  {
+   "id": "geants",
+   "nom": "Tueurs de géants",
+   "description": "Bousculer les équipes classées devant nous."
+  },
+  {
+   "id": "collectif",
+   "nom": "Exploits collectifs",
+   "description": "Les grands moments d'équipe, pour tous les présents."
+  },
+  {
+   "id": "paliers",
+   "nom": "Paliers de la saison",
+   "description": "Les totaux qui s'accumulent au fil des matchs."
+  },
+  {
+   "id": "exploits",
+   "nom": "Coups d'éclat",
+   "description": "Un match où tout sort."
+  },
+  {
+   "id": "maitrise",
+   "nom": "Maîtrise",
+   "description": "Jouer juste, sans cadeau."
+  },
+  {
+   "id": "series",
+   "nom": "Séries",
+   "description": "Enchaîner les bonnes perfs d'un match à l'autre."
+  },
+  {
+   "id": "progression",
+   "nom": "Progression",
+   "description": "Se battre soi-même."
+  },
+  {
+   "id": "secrets",
+   "nom": "Secrets",
+   "description": "Cachés jusqu'au déblocage."
+  }
+ ],
+ "trophees": [
+  {
+   "id": "fid1",
+   "famille": "fidelite",
+   "niveau": "bronze",
+   "nom": "Premier vestiaire",
+   "accomplissement": "Être présent à 1 match",
+   "regle": {
+    "type": "compte_matchs",
+    "n": 1
+   },
+   "entrainement": "presence"
+  },
+  {
+   "id": "fid5",
+   "famille": "fidelite",
+   "niveau": "bronze",
+   "nom": "Pilier du gymnase",
+   "accomplissement": "Être présent à 5 matchs",
+   "regle": {
+    "type": "compte_matchs",
+    "n": 5
+   },
+   "entrainement": "presence"
+  },
+  {
+   "id": "fid10",
+   "famille": "fidelite",
+   "niveau": "argent",
+   "nom": "Abonné du parquet",
+   "accomplissement": "Être présent à 10 matchs",
+   "regle": {
+    "type": "compte_matchs",
+    "n": 10
+   },
+   "entrainement": "presence"
+  },
+  {
+   "id": "fid15",
+   "famille": "fidelite",
+   "niveau": "or",
+   "nom": "Meuble du club",
+   "accomplissement": "Être présent à 15 matchs",
+   "regle": {
+    "type": "compte_matchs",
+    "n": 15
+   },
+   "entrainement": "presence"
+  },
+  {
+   "id": "fid18",
+   "famille": "fidelite",
+   "niveau": "legende",
+   "nom": "Inoxydable",
+   "accomplissement": "Être présent à 18 matchs",
+   "regle": {
+    "type": "compte_matchs",
+    "n": 18
+   },
+   "entrainement": "presence"
+  },
+  {
+   "id": "vic1",
+   "famille": "victoires",
+   "niveau": "bronze",
+   "nom": "Le goût de la gagne",
+   "accomplissement": "Gagner 1 match",
+   "regle": {
+    "type": "compte_matchs",
+    "n": 1,
+    "cond": [
+     [
+      "eq.victoire",
+      "==",
+      1
+     ]
+    ]
+   },
+   "entrainement": "collectif"
+  },
+  {
+   "id": "vic3",
+   "famille": "victoires",
+   "niveau": "argent",
+   "nom": "Ça devient une habitude",
+   "accomplissement": "Gagner 3 matchs",
+   "regle": {
+    "type": "compte_matchs",
+    "n": 3,
+    "cond": [
+     [
+      "eq.victoire",
+      "==",
+      1
+     ]
+    ]
+   },
+   "entrainement": "collectif"
+  },
+  {
+   "id": "vic6",
+   "famille": "victoires",
+   "niveau": "or",
+   "nom": "Main de fer",
+   "accomplissement": "Gagner 6 matchs",
+   "regle": {
+    "type": "compte_matchs",
+    "n": 6,
+    "cond": [
+     [
+      "eq.victoire",
+      "==",
+      1
+     ]
+    ]
+   },
+   "entrainement": "collectif"
+  },
+  {
+   "id": "vic9",
+   "famille": "victoires",
+   "niveau": "legende",
+   "nom": "Machine à gagner",
+   "accomplissement": "Gagner 9 matchs",
+   "regle": {
+    "type": "compte_matchs",
+    "n": 9,
+    "cond": [
+     [
+      "eq.victoire",
+      "==",
+      1
+     ]
+    ]
+   },
+   "entrainement": "collectif"
+  },
+  {
+   "id": "vic_ser2",
+   "famille": "victoires",
+   "niveau": "argent",
+   "nom": "Sur la lancée",
+   "accomplissement": "Gagner 2 matchs d'affilée (parmi ses matchs joués)",
+   "regle": {
+    "type": "serie",
+    "n": 2,
+    "cond": [
+     [
+      "eq.victoire",
+      "==",
+      1
+     ]
+    ]
+   },
+   "entrainement": "collectif"
+  },
+  {
+   "id": "gea_set1",
+   "famille": "geants",
+   "niveau": "bronze",
+   "nom": "Grain de sable",
+   "accomplissement": "Prendre 1 set à une équipe mieux classée",
+   "regle": {
+    "type": "cumul",
+    "metrique": "eq.sets_gagnes_mieux_classe",
+    "seuil": 1
+   },
+   "entrainement": "collectif"
+  },
+  {
+   "id": "gea_set5",
+   "famille": "geants",
+   "niveau": "argent",
+   "nom": "Caillou dans la chaussure",
+   "accomplissement": "Prendre 5 sets à des équipes mieux classées",
+   "regle": {
+    "type": "cumul",
+    "metrique": "eq.sets_gagnes_mieux_classe",
+    "seuil": 5
+   },
+   "entrainement": "collectif"
+  },
+  {
+   "id": "gea_vic1",
+   "famille": "geants",
+   "niveau": "or",
+   "nom": "David contre Goliath",
+   "accomplissement": "Battre une équipe mieux classée",
+   "regle": {
+    "type": "compte_matchs",
+    "n": 1,
+    "cond": [
+     [
+      "eq.victoire",
+      "==",
+      1
+     ],
+     [
+      "eq.mieux_classe",
+      "==",
+      1
+     ]
+    ]
+   },
+   "entrainement": "collectif"
+  },
+  {
+   "id": "gea_top3",
+   "famille": "geants",
+   "niveau": "legende",
+   "nom": "Trouble-fête",
+   "accomplissement": "Battre une équipe du podium",
+   "regle": {
+    "type": "compte_matchs",
+    "n": 1,
+    "cond": [
+     [
+      "eq.victoire",
+      "==",
+      1
+     ],
+     [
+      "eq.rang_adv",
+      "<=",
+      3
+     ]
+    ]
+   },
+   "entrainement": "collectif"
+  },
+  {
+   "id": "col_balayage",
+   "famille": "collectif",
+   "niveau": "argent",
+   "nom": "Coup de balai",
+   "accomplissement": "Gagner un match 3-0",
+   "regle": {
+    "type": "compte_matchs",
+    "n": 1,
+    "cond": [
+     [
+      "eq.victoire",
+      "==",
+      1
+     ],
+     [
+      "eq.sets_eux",
+      "==",
+      0
+     ]
+    ]
+   },
+   "entrainement": "collectif"
+  },
+  {
+   "id": "col_phenix",
+   "famille": "collectif",
+   "niveau": "or",
+   "nom": "Le Phénix",
+   "accomplissement": "Gagner un match après avoir été mené aux sets",
+   "regle": {
+    "type": "compte_matchs",
+    "n": 1,
+    "cond": [
+     [
+      "eq.victoire",
+      "==",
+      1
+     ],
+     [
+      "eq.mene_aux_sets",
+      "==",
+      1
+     ]
+    ]
+   },
+   "entrainement": "collectif"
+  },
+  {
+   "id": "col_tiebreak",
+   "famille": "collectif",
+   "niveau": "argent",
+   "nom": "Nerfs d'acier",
+   "accomplissement": "Gagner un tie-break",
+   "regle": {
+    "type": "compte_matchs",
+    "n": 1,
+    "cond": [
+     [
+      "eq.tie_break_gagne",
+      "==",
+      1
+     ]
+    ]
+   },
+   "entrainement": "collectif"
+  },
+  {
+   "id": "col_rouleau",
+   "famille": "collectif",
+   "niveau": "bronze",
+   "nom": "Rouleau compresseur",
+   "accomplissement": "Gagner un set avec 10 points d'écart ou plus",
+   "regle": {
+    "type": "compte_matchs",
+    "n": 1,
+    "cond": [
+     [
+      "eq.set_ecrasant",
+      ">=",
+      1
+     ]
+    ]
+   },
+   "entrainement": "collectif"
+  },
+  {
+   "id": "col_thriller",
+   "famille": "collectif",
+   "niveau": "argent",
+   "nom": "Thriller",
+   "accomplissement": "Gagner un set après une égalité 24-24 (ou 14-14 au tie-break)",
+   "regle": {
+    "type": "compte_matchs",
+    "n": 1,
+    "cond": [
+     [
+      "eq.set_prolonge_gagne",
+      ">=",
+      1
+     ]
+    ]
+   },
+   "entrainement": "collectif"
+  },
+  {
+   "id": "col_conquerants",
+   "famille": "collectif",
+   "niveau": "argent",
+   "nom": "Conquérants",
+   "accomplissement": "Gagner à l'extérieur",
+   "regle": {
+    "type": "compte_matchs",
+    "n": 1,
+    "cond": [
+     [
+      "eq.victoire",
+      "==",
+      1
+     ],
+     [
+      "eq.exterieur",
+      "==",
+      1
+     ]
+    ]
+   },
+   "entrainement": "collectif"
+  },
+  {
+   "id": "col_aces",
+   "famille": "collectif",
+   "niveau": "or",
+   "nom": "Pluie d'aces",
+   "accomplissement": "8 aces pour l'équipe dans un match",
+   "regle": {
+    "type": "compte_matchs",
+    "n": 1,
+    "cond": [
+     [
+      "eq.aces",
+      ">=",
+      8
+     ]
+    ]
+   },
+   "entrainement": "service"
+  },
+  {
+   "id": "col_mur",
+   "famille": "collectif",
+   "niveau": "argent",
+   "nom": "La Grande Muraille",
+   "accomplissement": "25 blocs (points + ballons touchés) pour l'équipe dans un match",
+   "regle": {
+    "type": "compte_matchs",
+    "n": 1,
+    "cond": [
+     [
+      "eq.blocs",
+      ">=",
+      25
+     ]
+    ],
+    "depuis_match": 4
+   },
+   "entrainement": "bloc"
+  },
+  {
+   "id": "col_zero_cadeau",
+   "famille": "collectif",
+   "niveau": "or",
+   "nom": "Zéro cadeau",
+   "accomplissement": "2 fautes de service ou moins pour toute l'équipe dans un match",
+   "regle": {
+    "type": "compte_matchs",
+    "n": 1,
+    "cond": [
+     [
+      "eq.serv_fautes",
+      "<=",
+      2
+     ]
+    ]
+   },
+   "entrainement": "service"
+  },
+  {
+   "id": "pal_ace1",
+   "famille": "paliers",
+   "niveau": "bronze",
+   "nom": "Premier canon",
+   "accomplissement": "5 aces dans la saison",
+   "regle": {
+    "type": "cumul",
+    "metrique": "aces",
+    "seuil": 5
+   },
+   "entrainement": "service"
+  },
+  {
+   "id": "pal_ace2",
+   "famille": "paliers",
+   "niveau": "argent",
+   "nom": "Le Canonnier",
+   "accomplissement": "12 aces dans la saison",
+   "regle": {
+    "type": "cumul",
+    "metrique": "aces",
+    "seuil": 12
+   },
+   "entrainement": "service"
+  },
+  {
+   "id": "pal_ace3",
+   "famille": "paliers",
+   "niveau": "or",
+   "nom": "Artilleur en chef",
+   "accomplissement": "25 aces dans la saison",
+   "regle": {
+    "type": "cumul",
+    "metrique": "aces",
+    "seuil": 25
+   },
+   "entrainement": "service"
+  },
+  {
+   "id": "pal_att1",
+   "famille": "paliers",
+   "niveau": "bronze",
+   "nom": "Bras armé",
+   "accomplissement": "25 attaques gagnantes dans la saison",
+   "regle": {
+    "type": "cumul",
+    "metrique": "att_pts",
+    "seuil": 25
+   },
+   "entrainement": "attaque"
+  },
+  {
+   "id": "pal_att2",
+   "famille": "paliers",
+   "niveau": "argent",
+   "nom": "Marteau-piqueur",
+   "accomplissement": "75 attaques gagnantes dans la saison",
+   "regle": {
+    "type": "cumul",
+    "metrique": "att_pts",
+    "seuil": 75
+   },
+   "entrainement": "attaque"
+  },
+  {
+   "id": "pal_att3",
+   "famille": "paliers",
+   "niveau": "or",
+   "nom": "Foudre de guerre",
+   "accomplissement": "140 attaques gagnantes dans la saison",
+   "regle": {
+    "type": "cumul",
+    "metrique": "att_pts",
+    "seuil": 140
+   },
+   "entrainement": "attaque"
+  },
+  {
+   "id": "pal_bloc1",
+   "famille": "paliers",
+   "niveau": "bronze",
+   "nom": "Mains en l'air",
+   "accomplissement": "10 blocs (points + ballons touchés) dans la saison",
+   "regle": {
+    "type": "cumul",
+    "metrique": "blocs",
+    "seuil": 10,
+    "depuis_match": 4
+   },
+   "entrainement": "bloc"
+  },
+  {
+   "id": "pal_bloc2",
+   "famille": "paliers",
+   "niveau": "argent",
+   "nom": "Le Paravent",
+   "accomplissement": "30 blocs dans la saison",
+   "regle": {
+    "type": "cumul",
+    "metrique": "blocs",
+    "seuil": 30,
+    "depuis_match": 4
+   },
+   "entrainement": "bloc"
+  },
+  {
+   "id": "pal_bloc3",
+   "famille": "paliers",
+   "niveau": "or",
+   "nom": "Le Rempart",
+   "accomplissement": "60 blocs dans la saison",
+   "regle": {
+    "type": "cumul",
+    "metrique": "blocs",
+    "seuil": 60,
+    "depuis_match": 4
+   },
+   "entrainement": "bloc"
+  },
+  {
+   "id": "pal_rec1",
+   "famille": "paliers",
+   "niveau": "bronze",
+   "nom": "Bon accueil",
+   "accomplissement": "15 réceptions parfaites (sur le passeur) dans la saison",
+   "regle": {
+    "type": "cumul",
+    "metrique": "rec_plus",
+    "seuil": 15
+   },
+   "entrainement": "reception"
+  },
+  {
+   "id": "pal_rec2",
+   "famille": "paliers",
+   "niveau": "argent",
+   "nom": "Le Coussin",
+   "accomplissement": "40 réceptions parfaites dans la saison",
+   "regle": {
+    "type": "cumul",
+    "metrique": "rec_plus",
+    "seuil": 40
+   },
+   "entrainement": "reception"
+  },
+  {
+   "id": "pal_rec3",
+   "famille": "paliers",
+   "niveau": "or",
+   "nom": "Aimant à ballons",
+   "accomplissement": "100 réceptions parfaites dans la saison",
+   "regle": {
+    "type": "cumul",
+    "metrique": "rec_plus",
+    "seuil": 100
+   },
+   "entrainement": "reception"
+  },
+  {
+   "id": "pal_def1",
+   "famille": "paliers",
+   "niveau": "bronze",
+   "nom": "Ça ne tombe pas",
+   "accomplissement": "30 défenses jouables dans la saison",
+   "regle": {
+    "type": "cumul",
+    "metrique": "def_ok",
+    "seuil": 30
+   },
+   "entrainement": "defense"
+  },
+  {
+   "id": "pal_def2",
+   "famille": "paliers",
+   "niveau": "argent",
+   "nom": "Le Chat",
+   "accomplissement": "80 défenses jouables dans la saison",
+   "regle": {
+    "type": "cumul",
+    "metrique": "def_ok",
+    "seuil": 80
+   },
+   "entrainement": "defense"
+  },
+  {
+   "id": "pal_def3",
+   "famille": "paliers",
+   "niveau": "or",
+   "nom": "Mur de l'Atlantique",
+   "accomplissement": "180 défenses jouables dans la saison",
+   "regle": {
+    "type": "cumul",
+    "metrique": "def_ok",
+    "seuil": 180
+   },
+   "entrainement": "defense"
+  },
+  {
+   "id": "pal_rel1",
+   "famille": "paliers",
+   "niveau": "bronze",
+   "nom": "Rendre service",
+   "accomplissement": "10 relances parfaites dans la saison",
+   "regle": {
+    "type": "cumul",
+    "metrique": "rel_plus",
+    "seuil": 10
+   },
+   "entrainement": "relance"
+  },
+  {
+   "id": "pal_rel2",
+   "famille": "paliers",
+   "niveau": "argent",
+   "nom": "Le Facteur",
+   "accomplissement": "30 relances parfaites dans la saison",
+   "regle": {
+    "type": "cumul",
+    "metrique": "rel_plus",
+    "seuil": 30
+   },
+   "entrainement": "relance"
+  },
+  {
+   "id": "pal_rel3",
+   "famille": "paliers",
+   "niveau": "or",
+   "nom": "Chef d'orchestre",
+   "accomplissement": "60 relances parfaites dans la saison",
+   "regle": {
+    "type": "cumul",
+    "metrique": "rel_plus",
+    "seuil": 60
+   },
+   "entrainement": "relance"
+  },
+  {
+   "id": "pal_pos1",
+   "famille": "paliers",
+   "niveau": "bronze",
+   "nom": "Partout à la fois",
+   "accomplissement": "100 actions positives dans la saison",
+   "regle": {
+    "type": "cumul",
+    "metrique": "positifs",
+    "seuil": 100
+   },
+   "entrainement": "maitrise"
+  },
+  {
+   "id": "pal_pos2",
+   "famille": "paliers",
+   "niveau": "argent",
+   "nom": "Moteur de l'équipe",
+   "accomplissement": "350 actions positives dans la saison",
+   "regle": {
+    "type": "cumul",
+    "metrique": "positifs",
+    "seuil": 350
+   },
+   "entrainement": "maitrise"
+  },
+  {
+   "id": "pal_pos3",
+   "famille": "paliers",
+   "niveau": "or",
+   "nom": "Centrale nucléaire",
+   "accomplissement": "750 actions positives dans la saison",
+   "regle": {
+    "type": "cumul",
+    "metrique": "positifs",
+    "seuil": 750
+   },
+   "entrainement": "maitrise"
+  },
+  {
+   "id": "exp_ace",
+   "famille": "exploits",
+   "niveau": "argent",
+   "nom": "Tir de barrage",
+   "accomplissement": "3 aces dans un match",
+   "regle": {
+    "type": "compte_matchs",
+    "n": 1,
+    "cond": [
+     [
+      "aces",
+      ">=",
+      3
+     ]
+    ]
+   },
+   "entrainement": "service"
+  },
+  {
+   "id": "exp_att",
+   "famille": "exploits",
+   "niveau": "argent",
+   "nom": "Festival",
+   "accomplissement": "12 attaques gagnantes dans un match",
+   "regle": {
+    "type": "compte_matchs",
+    "n": 1,
+    "cond": [
+     [
+      "att_pts",
+      ">=",
+      12
+     ]
+    ]
+   },
+   "entrainement": "attaque"
+  },
+  {
+   "id": "exp_bloc",
+   "famille": "exploits",
+   "niveau": "or",
+   "nom": "Interdit de passage",
+   "accomplissement": "2 points au bloc dans un match",
+   "regle": {
+    "type": "compte_matchs",
+    "n": 1,
+    "cond": [
+     [
+      "pts_bloc",
+      ">=",
+      2
+     ]
+    ]
+   },
+   "entrainement": "bloc"
+  },
+  {
+   "id": "exp_rec",
+   "famille": "exploits",
+   "niveau": "argent",
+   "nom": "Velours",
+   "accomplissement": "10 réceptions parfaites dans un match",
+   "regle": {
+    "type": "compte_matchs",
+    "n": 1,
+    "cond": [
+     [
+      "rec_plus",
+      ">=",
+      10
+     ]
+    ]
+   },
+   "entrainement": "reception"
+  },
+  {
+   "id": "exp_def",
+   "famille": "exploits",
+   "niveau": "argent",
+   "nom": "Ventouse",
+   "accomplissement": "20 défenses jouables dans un match",
+   "regle": {
+    "type": "compte_matchs",
+    "n": 1,
+    "cond": [
+     [
+      "def_ok",
+      ">=",
+      20
+     ]
+    ]
+   },
+   "entrainement": "defense"
+  },
+  {
+   "id": "exp_rel",
+   "famille": "exploits",
+   "niveau": "argent",
+   "nom": "Passe-partout",
+   "accomplissement": "6 relances parfaites dans un match",
+   "regle": {
+    "type": "compte_matchs",
+    "n": 1,
+    "cond": [
+     [
+      "rel_plus",
+      ">=",
+      6
+     ]
+    ]
+   },
+   "entrainement": "relance"
+  },
+  {
+   "id": "exp_pos",
+   "famille": "exploits",
+   "niveau": "or",
+   "nom": "Homme-orchestre",
+   "accomplissement": "55 actions positives dans un match",
+   "regle": {
+    "type": "compte_matchs",
+    "n": 1,
+    "cond": [
+     [
+      "positifs",
+      ">=",
+      55
+     ]
+    ]
+   },
+   "entrainement": "maitrise"
+  },
+  {
+   "id": "mai_set",
+   "famille": "maitrise",
+   "niveau": "bronze",
+   "nom": "Copie propre",
+   "accomplissement": "Un set sans aucune faute en ayant touché au moins 8 ballons",
+   "regle": {
+    "type": "compte_sets",
+    "n": 1,
+    "cond": [
+     [
+      "fautes",
+      "==",
+      0
+     ],
+     [
+      "ballons",
+      ">=",
+      8
+     ]
+    ]
+   },
+   "entrainement": "maitrise"
+  },
+  {
+   "id": "mai_set15",
+   "famille": "maitrise",
+   "niveau": "argent",
+   "nom": "Premier de la classe",
+   "accomplissement": "15 sets sans aucune faute (au moins 8 ballons touchés)",
+   "regle": {
+    "type": "compte_sets",
+    "n": 15,
+    "cond": [
+     [
+      "fautes",
+      "==",
+      0
+     ],
+     [
+      "ballons",
+      ">=",
+      8
+     ]
+    ]
+   },
+   "entrainement": "maitrise"
+  },
+  {
+   "id": "mai_serv",
+   "famille": "maitrise",
+   "niveau": "argent",
+   "nom": "Métronome",
+   "accomplissement": "12 services ou plus dans un match, sans faute de service",
+   "regle": {
+    "type": "compte_matchs",
+    "n": 1,
+    "cond": [
+     [
+      "serv_nb",
+      ">=",
+      12
+     ],
+     [
+      "serv_fautes",
+      "==",
+      0
+     ]
+    ]
+   },
+   "entrainement": "service"
+  },
+  {
+   "id": "mai_att",
+   "famille": "maitrise",
+   "niveau": "or",
+   "nom": "Chirurgien",
+   "accomplissement": "10 attaques ou plus dans un match, sans faute d'attaque",
+   "regle": {
+    "type": "compte_matchs",
+    "n": 1,
+    "cond": [
+     [
+      "att_nb",
+      ">=",
+      10
+     ],
+     [
+      "att_fautes",
+      "==",
+      0
+     ]
+    ]
+   },
+   "entrainement": "attaque"
+  },
+  {
+   "id": "mai_coeff",
+   "famille": "maitrise",
+   "niveau": "or",
+   "nom": "Rentable",
+   "accomplissement": "3 fois plus de points que de fautes dans un match (au moins 8 points)",
+   "regle": {
+    "type": "compte_matchs",
+    "n": 1,
+    "cond": [
+     [
+      "coeff",
+      ">=",
+      3
+     ],
+     [
+      "points",
+      ">=",
+      8
+     ]
+    ]
+   },
+   "entrainement": "maitrise"
+  },
+  {
+   "id": "mai_rec",
+   "famille": "maitrise",
+   "niveau": "argent",
+   "nom": "Main de velours",
+   "accomplissement": "60 % de réceptions parfaites dans un match (au moins 8 réceptions)",
+   "regle": {
+    "type": "compte_matchs",
+    "n": 1,
+    "cond": [
+     [
+      "rec_plus_pct",
+      ">=",
+      0.6
+     ],
+     [
+      "rec_nb",
+      ">=",
+      8
+     ]
+    ]
+   },
+   "entrainement": "reception"
+  },
+  {
+   "id": "mai_def",
+   "famille": "maitrise",
+   "niveau": "argent",
+   "nom": "Filet de sécurité",
+   "accomplissement": "70 % de défenses jouables dans un match (au moins 10 défenses)",
+   "regle": {
+    "type": "compte_matchs",
+    "n": 1,
+    "cond": [
+     [
+      "def_ok_pct",
+      ">=",
+      0.7
+     ],
+     [
+      "def_nb",
+      ">=",
+      10
+     ]
+    ]
+   },
+   "entrainement": "defense"
+  },
+  {
+   "id": "ser_ace",
+   "famille": "series",
+   "niveau": "or",
+   "nom": "Mitrailleuse",
+   "accomplissement": "Au moins 1 ace sur 3 matchs joués d'affilée",
+   "regle": {
+    "type": "serie",
+    "n": 3,
+    "cond": [
+     [
+      "aces",
+      ">=",
+      1
+     ]
+    ]
+   },
+   "entrainement": "service"
+  },
+  {
+   "id": "ser_bloc",
+   "famille": "series",
+   "niveau": "argent",
+   "nom": "Toujours là-haut",
+   "accomplissement": "Au moins 3 blocs (points + touchés) sur 3 matchs joués d'affilée",
+   "regle": {
+    "type": "serie",
+    "n": 3,
+    "cond": [
+     [
+      "blocs",
+      ">=",
+      3
+     ]
+    ],
+    "depuis_match": 4
+   },
+   "entrainement": "bloc"
+  },
+  {
+   "id": "ser_pf",
+   "famille": "series",
+   "niveau": "argent",
+   "nom": "Dans le vert",
+   "accomplissement": "Plus de points que de fautes sur 5 matchs joués d'affilée",
+   "regle": {
+    "type": "serie",
+    "n": 5,
+    "cond": [
+     [
+      "points_moins_fautes",
+      ">=",
+      1
+     ]
+    ]
+   },
+   "entrainement": "maitrise"
+  },
+  {
+   "id": "ser_serv",
+   "famille": "series",
+   "niveau": "or",
+   "nom": "Main sûre",
+   "accomplissement": "Aucune faute de service sur 3 matchs joués d'affilée (au moins 5 services par match)",
+   "regle": {
+    "type": "serie",
+    "n": 3,
+    "cond": [
+     [
+      "serv_nb",
+      ">=",
+      5
+     ],
+     [
+      "serv_fautes",
+      "==",
+      0
+     ]
+    ]
+   },
+   "entrainement": "service"
+  },
+  {
+   "id": "pro_record_pos",
+   "famille": "progression",
+   "niveau": "bronze",
+   "nom": "Plus loin, plus fort",
+   "accomplissement": "Battre son record personnel d'actions positives dans un match (après 3 matchs joués)",
+   "regle": {
+    "type": "record_perso",
+    "metrique": "positifs",
+    "apres_matchs": 3
+   },
+   "entrainement": "maitrise"
+  },
+  {
+   "id": "pro_hausse",
+   "famille": "progression",
+   "niveau": "or",
+   "nom": "Fusée",
+   "accomplissement": "Augmenter ses actions positives 3 fois de suite (4 matchs joués en hausse)",
+   "regle": {
+    "type": "hausse",
+    "metrique": "positifs",
+    "n": 4
+   },
+   "entrainement": "maitrise"
+  },
+  {
+   "id": "sec_suisse",
+   "famille": "secrets",
+   "niveau": "or",
+   "secret": true,
+   "nom": "Couteau suisse",
+   "accomplissement": "Dans un même match : au moins 1 ace, 1 attaque gagnante, 1 bloc, 1 réception parfaite, 1 défense jouable et 1 relance parfaite",
+   "regle": {
+    "type": "compte_matchs",
+    "n": 1,
+    "cond": [
+     [
+      "aces",
+      ">=",
+      1
+     ],
+     [
+      "att_pts",
+      ">=",
+      1
+     ],
+     [
+      "blocs",
+      ">=",
+      1
+     ],
+     [
+      "rec_plus",
+      ">=",
+      1
+     ],
+     [
+      "def_ok",
+      ">=",
+      1
+     ],
+     [
+      "rel_plus",
+      ">=",
+      1
+     ]
+    ]
+   },
+   "entrainement": "maitrise"
+  },
+  {
+   "id": "sec_marathon",
+   "famille": "secrets",
+   "niveau": "or",
+   "secret": true,
+   "nom": "Marathonien",
+   "accomplissement": "Jouer les 5 sets d'un match en 5 sets",
+   "regle": {
+    "type": "compte_matchs",
+    "n": 1,
+    "cond": [
+     [
+      "sets",
+      ">=",
+      5
+     ]
+    ]
+   },
+   "entrainement": "presence"
+  },
+  {
+   "id": "sec_collection",
+   "famille": "secrets",
+   "niveau": "or",
+   "secret": true,
+   "nom": "Collectionneur",
+   "accomplissement": "Débloquer 40 trophées",
+   "regle": {
+    "type": "meta_nb",
+    "n": 40
+   },
+   "entrainement": "presence"
+  },
+  {
+   "id": "sec_touche",
+   "famille": "secrets",
+   "niveau": "legende",
+   "secret": true,
+   "nom": "Touche-à-tout",
+   "accomplissement": "Débloquer un trophée argent ou mieux dans chacune des autres familles",
+   "regle": {
+    "type": "meta_familles",
+    "niveau_min": "argent"
+   },
+   "entrainement": "presence"
+  }
+ ],
+ "entrainements": {
+  "presence": {
+   "conseil": "Celui-là se gagne en étant là : chaque match compte, même sur le banc.",
+   "exercices": []
+  },
+  "collectif": {
+   "conseil": "Les matchs se gagnent sur les fins de set et la régularité collective.",
+   "exercices": [
+    {
+     "nom": "Fins de set",
+     "detail": "Matchs à thème qui démarrent à 20-20 (ou 21-23 pour apprendre à remonter) ; on enchaîne les fins de set."
+    },
+    {
+     "nom": "Wash drill",
+     "detail": "Une équipe doit gagner deux échanges de suite (service + contre-attaque) pour marquer un point : ça apprend à finir."
+    }
+   ]
+  },
+  "service": {
+   "conseil": "Viser des zones plutôt que la puissance, et garder la même routine à chaque service.",
+   "exercices": [
+    {
+     "nom": "10 de suite",
+     "detail": "10 services de suite dans le terrain ; à la moindre faute, on repart de zéro."
+    },
+    {
+     "nom": "Zones cibles",
+     "detail": "Poser des plots en zones 1, 5 et 6 ; 3 points par plot touché, 1 point dans le terrain, -2 pour une faute."
+    }
+   ]
+  },
+  "attaque": {
+   "conseil": "Varier : frappe, feinte, tir dans le bloc-out ; une attaque jouée vaut mieux qu'une faute.",
+   "exercices": [
+    {
+     "nom": "Attaque à 3 cibles",
+     "detail": "Attaques sur passe haute vers trois zones annoncées par l'entraîneur au dernier moment."
+    },
+    {
+     "nom": "Rester en jeu",
+     "detail": "Série de 10 attaques : 2 points dans le terrain, 3 si gagnante, 0 si faute ; objectif 20 points."
+    }
+   ]
+  },
+  "bloc": {
+   "conseil": "Lire le passeur, se placer tôt, mains pénétrantes au-dessus du filet.",
+   "exercices": [
+    {
+     "nom": "Déplacement-saut",
+     "detail": "Pas chassés le long du filet puis saut de bloc sur signal, 3 séries de 8."
+    },
+    {
+     "nom": "Bloc contre attaquant",
+     "detail": "Un attaquant attaque sur balle haute, le bloqueur compte ses ballons touchés sur 10 ; on vise 4."
+    }
+   ]
+  },
+  "reception": {
+   "conseil": "Plateforme stable et orientée vers la cible avant le contact ; les jambes font le travail.",
+   "exercices": [
+    {
+     "nom": "Réception sur cible",
+     "detail": "Un serveur, un réceptionneur, une cible au poste du passeur ; compter les réceptions parfaites sur 20."
+    },
+    {
+     "nom": "Réception à 2",
+     "detail": "Deux réceptionneurs se partagent la zone, annonce obligatoire (« j'ai ») ; on travaille les ballons entre les deux."
+    }
+   ]
+  },
+  "defense": {
+   "conseil": "Être bas et prêt avant la frappe ; viser une défense haute et au centre du terrain.",
+   "exercices": [
+    {
+     "nom": "Défense en rafale",
+     "detail": "L'entraîneur attaque depuis une chaise ; 3 séries de 10 ballons, défense haute vers la zone 3."
+    },
+    {
+     "nom": "Ballon vivant",
+     "detail": "Jeu à 3 contre 3 où un point marqué en défense (récupération + contre-attaque gagnante) compte double."
+    }
+   ]
+  },
+  "relance": {
+   "conseil": "Se placer sous le ballon tôt, passe haute et dans l'axe : on donne une vraie chance à l'attaquant.",
+   "exercices": [
+    {
+     "nom": "Relance en mouvement",
+     "detail": "Ballon envoyé n'importe où dans le terrain, relance haute vers la zone 4 ; noter les relances parfaites sur 15."
+    },
+    {
+     "nom": "Triangle",
+     "detail": "Défense - relance - attaque en continu à 3, rotation à chaque passage."
+    }
+   ]
+  },
+  "maitrise": {
+   "conseil": "Moins de risques inutiles, plus de ballons rendus jouables : le reste suit.",
+   "exercices": [
+    {
+     "nom": "Match sans faute directe",
+     "detail": "Match à thème où chaque faute directe (service, attaque, filet) donne 2 points à l'adversaire."
+    },
+    {
+     "nom": "Score à 2 colonnes",
+     "detail": "Chacun note ses actions positives et ses fautes pendant un exercice de jeu ; objectif : 3 pour 1."
+    }
+   ]
+  }
+ }
+}
