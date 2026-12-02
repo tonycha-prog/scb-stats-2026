@@ -244,6 +244,7 @@
       }));
       return;
     }
+    h += cabinetHTML(Q, season, J);
     h += '<div class="vdx-layout"><div class="vdx-side">';
     h += '<div class="vdx-id"><div class="vdx-av" aria-hidden="true">' + esc(J.charAt(0).toUpperCase()) + '</div><div><div class="vdx-name">' + esc(J.toUpperCase()) + '</div>' +
       '<div class="vdx-rank">Rang <b>' + rang + '</b>' + (next ? ' · prochain rang à ' + next[0] : '') + ' · ' + nbM + ' match' + (nbM > 1 ? 's' : '') + '</div></div></div>';
@@ -269,6 +270,26 @@
       const nb = document.querySelector('.vdx-wbtn[data-w="' + b.dataset.w + '"]'); if (nb) nb.focus();
     }));
     root.querySelectorAll('.vdx-row').forEach((b) => b.addEventListener('click', () => openSheet(b.dataset.q, b)));
+  }
+
+  /* ---------- armoire : les trophées débloqués, du plus rare au plus courant ---------- */
+  function cabinetHTML(Q, season, J) {
+    const done = Q.filter((q) => q.done);
+    const lastIdx = season.reduce((a, M, i) => (M.J[J] ? i : a), -1);
+    const lastDate = lastIdx >= 0 ? season[lastIdx].date : null;
+    done.sort((a, b) => NIV_ORD.indexOf(b.t.niveau) - NIV_ORD.indexOf(a.t.niveau) || new Date(a.quand.date) - new Date(b.quand.date));
+    const nNew = done.filter((q) => q.quand.date === lastDate).length;
+    const left = Q.length - done.length;
+    let h = '<div class="vdx-cab"><div class="vdx-cab-h"><span>ARMOIRE À TROPHÉES</span><span>' + done.length + '</span></div>';
+    h += '<div class="vdx-cab-grid" role="img" aria-label="' + done.length + ' trophées débloqués sur ' + Q.length + '">';
+    done.forEach((q) => {
+      const isNew = q.quand.date === lastDate;
+      h += '<span class="vdx-cab-t' + (isNew ? ' is-new' : '') + '" style="background:' + col(q.t.niveau) + '" title="' + esc(q.nom) + '">' + svg(q.icon, '#12101F') + '</span>';
+    });
+    if (left) h += '<span class="vdx-cab-left">+' + left + '</span>';
+    h += '</div>';
+    if (nNew) h += '<div class="vdx-cab-new">✦ ' + nNew + ' nouveau' + (nNew > 1 ? 'x' : '') + ' au dernier match</div>';
+    return h + '</div>';
   }
 
   function bindCommon(root) {
