@@ -43,6 +43,7 @@ Le dépôt GitHub `tonycha-prog/scb-stats-2026` est publié automatiquement par 
 - Seuils calibrés le 01/12/2026 sur 7 matchs + simulation de fin de saison : ~40 % des trophées aujourd'hui pour les plus actifs, 47 à 75 % en fin de saison. Si c'est trop facile, ajouter des niveaux « légende » aux familles qui s'arrêtent à l'or.
 - Choix de Tony : style arcade, noms ludiques puis accomplissement, fiche (popup) avec missions d'entraînement, trophées collectifs pour tous les présents.
 - Armoire à trophées en haut du profil : icônes des trophées débloqués, du plus rare au plus courant, sur des étagères ; ceux débloqués au dernier match du joueur brillent.
+- Nouvelles quêtes (07/12/2026) : à l'ouverture du Volleydex, écran « QUÊTE DÉBLOQUÉE ! » une seule fois par appareil (trophées déjà vus dans `localStorage`, clé `vdx-vus` ; première visite = quêtes du dernier match), puis les trophées tombent dans l'armoire et les compteurs sautent. Bandeau défilant en haut du dashboard (`#vdx-tick`) : « PRÉNOM : DÉBLOQUÉ « quête » » pour le dernier match. Carte « Quêtes débloquées pendant ce match » dans Dernier match et Comptes rendus, calculée en direct par `VOLLEYDEX.unlockedAt(match_id)` (rien dans `index.json`). Animations coupées si le téléphone réduit les animations.
 - Vue « Classement » (demandée par Tony le 01/12/2026) : joueurs classés par nombre de trophées, égalités départagées par légende, or, argent. C'est la seule exception voulue à la règle « ne jamais comparer deux joueurs » ; elle ne s'applique pas aux comptes rendus.
 
 ## Définitions des indicateurs (identiques en JS et en Python)
@@ -70,7 +71,7 @@ Procédure complète et règles d'écriture : **`analyses/REGLES.md`**. En bref 
    - vitesse de chargement (d3 et requêtes) ;
    - outillage de tests et de vérification.
 3. Classement FFVB : mis à jour le 01/12/2026, avec le rang des deux équipes à la veille de chacun de nos matchs (recalculé depuis tous les résultats de la poule).
-4. Volleydex : afficher dans les comptes rendus les trophées débloqués pendant le match (à ajouter dans `faits.py`).
+4. ~~Volleydex dans les comptes rendus~~ : fait le 07/12/2026 côté dashboard (carte calculée en direct), pas dans `faits.py`.
 
 ## Pour une nouvelle conversation avec Claude
 
