@@ -162,6 +162,7 @@ html,body{margin:0;background:var(--color-bg);color:var(--color-fg);font-family:
   <h1 id="lx-title">SCB : notre saison</h1>
   <div class="lx-down" id="lx-down" hidden><b>Impossible de joindre la base de l’équipe pour l’instant.</b> Vérifie ta connexion puis recharge la page. Aucun chiffre n’est affiché tant que la base ne répond pas, pour ne jamais montrer de données périmées.</div>
   <p class="lx-take" id="lx-take">&nbsp;</p>
+  <button type="button" class="vdx-tick" id="vdx-tick" hidden></button>
   <p class="lx-meta"><span data-source="groups" data-where="key=team_tous" data-field="sets" data-fmt="int">—</span> sets suivis : <span data-source="groups" data-where="key=team_gagnes" data-field="sets" data-fmt="int">—</span> gagnés, <span data-source="groups" data-where="key=team_perdus" data-field="sets" data-fmt="int">—</span> perdus. Chiffres tirés des feuilles de suivi du staff.</p>
 
   <div class="lx-tabs" role="tablist">
@@ -1090,6 +1091,7 @@ const dash = (() => {
       say.appendChild(el('p', 'lx-note', 'Le compte rendu rédigé de ce match arrive bientôt. En attendant, voici les chiffres.'));
     }
     box.appendChild(say);
+    const qc = questsCard(last); if (qc) box.appendChild(qc);
 
     compareCards(box, rows, last);
 
@@ -1161,6 +1163,26 @@ const dash = (() => {
     if (A.mot_de_fin) say.appendChild(el('p', null, A.mot_de_fin));
     say.appendChild(el('p', 'lx-note', A.source || 'Compte rendu écrit automatiquement par l’IA à partir de nos stats ; les chiffres sont calculés par le programme.'));
   }
+  /* quêtes du Volleydex débloquées pendant un match (calculées en direct, rien en dur) */
+  function questsCard(matchId) {
+    const L = window.VOLLEYDEX && window.VOLLEYDEX.unlockedAt(matchId);
+    if (!L || !L.length) return null;
+    const c = el('div', 'lx-card');
+    c.appendChild(el('h2', null, 'Quêtes débloquées pendant ce match'));
+    const ul = el('ul', 'vdx-cr'), by = new Map();
+    L.forEach((x) => { if (!by.has(x.joueur)) by.set(x.joueur, []); by.get(x.joueur).push(x); });
+    by.forEach((qs, j) => {
+      const li = el('li'), tiles = el('span', 'vdx-cr-t');
+      tiles.setAttribute('aria-hidden', 'true');
+      qs.forEach((q) => { const t = el('span'); t.style.background = q.couleur; t.innerHTML = q.icone; tiles.appendChild(t); });
+      li.appendChild(el('span', null, j + ' : débloqué ' + qs.map((q) => '« ' + q.nom + ' »').join(', ')));
+      li.appendChild(tiles);
+      ul.appendChild(li);
+    });
+    c.appendChild(ul);
+    c.appendChild(el('p', 'lx-note', 'Les trophées du Volleydex gagnés grâce à ce match. Touche l’onglet Volleydex pour voir toutes les quêtes.'));
+    return c;
+  }
   function playersCard(A) {
     {
       const g = el('div', 'lx-card'); g.appendChild(el('h2', null, A.matchs ? 'Chacun son super-pouvoir, chacun son défi' : 'Les super-pouvoirs du match'));
@@ -1227,9 +1249,11 @@ const dash = (() => {
     });
     out.appendChild(head);
     const say = el('div', 'lx-card lx-say'); fillReport(say, A); out.appendChild(say);
+    ids.forEach((id) => { const qc = questsCard(id); if (qc) out.appendChild(qc); });
     if (!A.matchs && st.status === 'ok') compareCards(out, st.data, A.match_id);
     if (A.joueurs && A.joueurs.length) out.appendChild(playersCard(A));
   }
+  window.addEventListener('vdx-ready', () => { drawLast(); drawReports(); });
   fetch('analyses/index.json', { cache: 'no-store' }).then((r) => (r.ok ? r.json() : null)).then((j) => { ANALYSES = j; drawLast(); drawReports(); drawCards(); }).catch(() => { ANALYSES = { analyses: [] }; drawReports(); });
 
   /* ---------- Notre championnat (classement + calendrier FFVB) ---------- */

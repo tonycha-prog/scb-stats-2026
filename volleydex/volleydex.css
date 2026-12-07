@@ -117,3 +117,63 @@
 @media (prefers-reduced-motion:no-preference){.vdx-cab-t.is-new{animation:vdx-glow 1.6s ease-in-out infinite alternate}}
 @keyframes vdx-glow{from{box-shadow:0 0 0 2px var(--bg),0 0 0 4px var(--cyan)}to{box-shadow:0 0 0 2px var(--bg),0 0 0 4px var(--cyan),0 0 10px 4px rgba(61,224,232,.55)}}
 .vdx .vdx-back{color:#12101F;font-weight:700}
+/* nouvelles quêtes : animation dans le Volleydex */
+@media (prefers-reduced-motion:no-preference){
+  .vdx-cab-t.is-drop{animation:vdx-drop .6s steps(6) both,vdx-glow 1.6s ease-in-out infinite alternate}
+  .vdx-row.is-flash{animation:vdx-flash .6s steps(4) .2s both}
+  .vdx-pop{display:inline-block;animation:vdx-pop .4s steps(4) .5s both}
+}
+@keyframes vdx-drop{0%{transform:translateY(-80px) scale(1.6)}60%{transform:translateY(0) scale(1.15)}80%{transform:scale(.92)}100%{transform:scale(1)}}
+@keyframes vdx-flash{0%{background:var(--fg);border-color:var(--fg)}100%{background:var(--panel)}}
+@keyframes vdx-pop{0%,100%{transform:scale(1)}50%{transform:scale(1.7)}}
+/* écran « quête débloquée » */
+.vdx.vdx-unl{position:fixed;inset:0;z-index:1001;border-radius:0;padding:0;overflow:hidden;display:flex;align-items:center;justify-content:center}
+.vdx-unl-in{position:relative;z-index:1;width:100%;max-width:420px;max-height:100%;overflow-y:auto;box-sizing:border-box;padding:32px 22px 24px;display:flex;flex-direction:column;align-items:center;gap:14px;text-align:center}
+.vdx-unl-k{margin:0;font-family:var(--px);font-size:9px;color:var(--mut)}
+.vdx-unl-t{margin:0;font-family:var(--px);font-size:18px;line-height:1.6;font-weight:400;color:var(--gold);text-shadow:3px 3px 0 var(--pink)}
+.vdx-unl-stage{position:relative;width:200px;height:200px;display:flex;align-items:center;justify-content:center}
+.vdx-unl-rays{position:absolute;inset:0;width:100%;height:100%;opacity:.3}
+.vdx-unl-tile{position:relative;width:110px;height:110px;display:flex;align-items:center;justify-content:center;box-shadow:0 0 0 4px var(--bg),0 0 0 8px var(--fg),8px 8px 0 8px var(--pink)}
+.vdx-unl-tile svg{width:76px;height:76px;display:block}
+.vdx-unl-tag{margin:6px 0 0;font-family:var(--px);font-size:8px;line-height:1.7}
+.vdx-unl-n{margin:0;font-family:var(--px);font-size:14px;line-height:1.5;font-weight:400}
+.vdx-unl-a{margin:0;font-size:15px;line-height:1.45;max-width:320px}
+.vdx-unl-btns{width:100%;display:flex;flex-direction:column;gap:6px;margin-top:8px}
+.vdx-unl-btns .vdx-back{margin-top:0;box-shadow:4px 4px 0 var(--pink)}
+.vdx-unl-skip{all:unset;cursor:pointer;min-height:44px;font-size:14px;color:var(--mut);text-decoration:underline;text-align:center}
+.vdx-unl-skip:focus-visible{outline:2px solid var(--cyan)}
+.vdx-unl-c,.vdx-unl-flash{display:none}
+@media (prefers-reduced-motion:no-preference){
+  .vdx-unl-flash{display:block;position:absolute;inset:0;z-index:2;background:#fff;pointer-events:none;animation:vdx-fade .45s steps(3) both}
+  .vdx-unl-c{display:block;position:absolute;top:0;z-index:0;animation:vdx-fall 2.6s steps(22) both}
+  .vdx-unl-t{animation:vdx-blink 1s steps(1) infinite}
+  .vdx-unl-rays{animation:vdx-spin 14s linear infinite}
+  .vdx-unl-tile{animation:vdx-stamp .7s cubic-bezier(.3,.6,.4,1) .35s both}
+  .vdx-unl-in{animation:vdx-shake .25s steps(4) 1.05s 2}
+  .vdx-unl-tag,.vdx-unl-n{animation:vdx-rise .4s steps(4) 1.3s both}
+  .vdx-unl-a{animation:vdx-rise .4s steps(4) 1.6s both}
+  .vdx-unl-btns{animation:vdx-rise .4s steps(4) 1.9s both}
+}
+@keyframes vdx-fade{from{opacity:1}to{opacity:0}}
+@keyframes vdx-fall{from{transform:translateY(-60px) rotate(0)}to{transform:translateY(110vh) rotate(540deg)}}
+@keyframes vdx-blink{50%{opacity:.25}}
+@keyframes vdx-spin{to{transform:rotate(360deg)}}
+@keyframes vdx-stamp{0%{transform:translateY(-280px) scale(1.7)}55%{transform:translateY(0) scale(1.2)}70%{transform:scale(.9)}85%{transform:scale(1.05)}100%{transform:scale(1)}}
+@keyframes vdx-shake{0%,100%{transform:none}25%{transform:translate(-6px,3px)}50%{transform:translate(5px,-4px)}75%{transform:translate(-3px,2px)}}
+@keyframes vdx-rise{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
+/* bandeau du dashboard : quêtes débloquées au dernier match */
+.vdx-tick{all:unset;box-sizing:border-box;cursor:pointer;display:block;width:100%;overflow:hidden;white-space:nowrap;margin:0 0 var(--cds-gap-md,16px);background:#FFD447;color:#12101F;border-top:3px solid #FF4FA3;border-bottom:3px solid #FF4FA3;font-family:'Press Start 2P',ui-monospace,monospace;font-size:9px;line-height:1.6}
+.vdx-tick[hidden]{display:none}
+.vdx-tick:focus-visible{outline:3px solid #3DE0E8;outline-offset:2px}
+.vdx-tick-tr{display:inline-flex;padding:11px 0}
+.vdx-tick-i{display:inline-flex;align-items:center;gap:8px;padding-right:40px}
+.vdx-tick-i i{width:10px;height:10px;flex:none;box-shadow:0 0 0 2px #12101F}
+@media (prefers-reduced-motion:no-preference){.vdx-tick-tr{animation:vdx-tick 20s linear infinite}.vdx-tick:hover .vdx-tick-tr,.vdx-tick:focus-visible .vdx-tick-tr{animation-play-state:paused}}
+@media (prefers-reduced-motion:reduce){.vdx-tick{white-space:normal}.vdx-tick-tr{flex-wrap:wrap;padding:8px 10px}.vdx-tick-i{padding-right:20px}.vdx-tick-i.is-dup{display:none}}
+@keyframes vdx-tick{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+/* comptes rendus : quêtes débloquées pendant le match */
+.vdx-cr{list-style:none;margin:8px 0 0;padding:0;display:flex;flex-direction:column;gap:8px}
+.vdx-cr li{display:flex;flex-direction:column;align-items:flex-start;gap:6px}
+.vdx-cr-t{display:flex;flex-wrap:wrap;gap:3px}
+.vdx-cr-t span{width:26px;height:26px;display:flex;align-items:center;justify-content:center}
+.vdx-cr-t svg{width:19px;height:19px;display:block}

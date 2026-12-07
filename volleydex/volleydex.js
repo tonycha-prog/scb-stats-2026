@@ -6,16 +6,17 @@
   const ROOT_ID = 'vdx-root';
   const NIV_ORD = ['bronze', 'argent', 'or', 'legende'];
   const NIV_LAB = { bronze: 'BRONZE', argent: 'ARGENT', or: 'OR', legende: 'LÉGENDE' };
+  const NIV_HEX = { bronze: '#D08A4E', argent: '#C8D3E0', or: '#FFD447', legende: '#B46CFF' };
   const RANGS = [[0, 'Recrue'], [10, 'Espoir'], [20, 'Titulaire'], [35, 'Cadre'], [50, 'Capitaine'], [60, 'Légende du club']];
   let CAT = null, ICO = null, CAL = null, loadErr = false;
-  const ui = { joueur: null, closed: {}, sel: null, lastFocus: null, view: 'profil' };
+  const ui = { joueur: null, closed: {}, sel: null, lastFocus: null, view: 'profil', celebrated: {}, anim: null };
   try { ui.joueur = localStorage.getItem('vdx-joueur'); } catch (e) { /* stockage indisponible */ }
 
   Promise.all([
     fetch('volleydex/trophees.json', { cache: 'no-store' }).then((r) => r.json()),
     fetch('volleydex/icones.json').then((r) => r.json()),
     fetch('calendrier/ffvb.json', { cache: 'no-store' }).then((r) => (r.ok ? r.json() : {})).catch(() => ({}))
-  ]).then(([c, i, f]) => { CAT = c; ICO = i; CAL = f; render(); })
+  ]).then(([c, i, f]) => { CAT = c; ICO = i; CAL = f; render(); window.dispatchEvent(new Event('vdx-ready')); })
     .catch((e) => { console.warn('Volleydex', e); loadErr = true; render(); });
 
   /* ---------- indicateurs (mêmes définitions que le calibrage) ---------- */
@@ -192,6 +193,8 @@
     });
   }
 
+  const isAnim = (q) => !!(ui.anim && ui.anim.has(q.t.id));
+
   function rowHTML(q, active) {
     const locked = !q.done && !active;
     const ring = q.done ? col(q.t.niveau) : active ? 'var(--cyan)' : 'var(--line)';
@@ -200,7 +203,7 @@
     const stat = q.done ? '✓ ' + dm(q.quand.date) : q.hid ? '' : q.m ? q.c + '/' + q.m : 'record ' + q.c;
     const statCol = q.done ? col(q.t.niveau) : active ? 'var(--cyan)' : 'var(--dim)';
     const bar = !q.done && !q.hid && q.m ? '<div class="vdx-bar"><i style="width:' + q.pct + '%"></i></div>' : '';
-    return '<button type="button" class="vdx-row' + (locked ? ' is-locked' : '') + (active ? ' is-active' : '') + '" data-q="' + q.t.id + '">' +
+    return '<button type="button" class="vdx-row' + (locked ? ' is-locked' : '') + (active ? ' is-active' : '') + (isAnim(q) ? ' is-flash' : '') + '" data-q="' + q.t.id + '">' +
       '<span class="vdx-ic' + (locked ? ' is-blur' : '') + '" style="background:' + tile + ';box-shadow:inset 0 0 0 2px ' + ring + '">' + svg(q.icon, fill) + '</span>' +
       '<span class="vdx-body"><span class="vdx-l1"><b>' + esc(q.nom) + '</b><span class="vdx-stat" style="color:' + statCol + '">' + esc(stat) + '</span></span>' +
       '<span class="vdx-acc" style="display:block">' + esc(q.acc) + '</span>' + bar + '</span></button>';
@@ -216,8 +219,10 @@
     const season = buildSeason(rows);
     const joueurs = [...new Set(rows.map((r) => r.joueur))].sort((a, b) => a.localeCompare(b, 'fr'));
     if (!joueurs.includes(ui.joueur)) ui.joueur = joueurs[0];
+    drawTicker(season);
     const J = ui.joueur;
     const Q = quests(season, J);
+    celebrate(root, season, J, Q);
     ui.Q = Q; ui.season = season;
     const nOk = Q.filter((q) => q.done).length, total = Q.length;
     const tiers = NIV_ORD.map((n) => Q.filter((q) => q.done && q.t.niveau === n).length);
@@ -248,9 +253,9 @@
     h += '<div class="vdx-layout"><div class="vdx-side">';
     h += '<div class="vdx-id"><div class="vdx-av" aria-hidden="true">' + esc(J.charAt(0).toUpperCase()) + '</div><div><div class="vdx-name">' + esc(J.toUpperCase()) + '</div>' +
       '<div class="vdx-rank">Rang <b>' + rang + '</b>' + (next ? ' · prochain rang à ' + next[0] : '') + ' · ' + nbM + ' match' + (nbM > 1 ? 's' : '') + '</div></div></div>';
-    h += '<div class="vdx-xp"><div class="vdx-xp-h"><span>TROPHÉES</span><span>' + nOk + ' / ' + total + '</span></div><div class="vdx-blocks" aria-hidden="true">' +
+    h += '<div class="vdx-xp"><div class="vdx-xp-h"><span>TROPHÉES</span><span>' + (ui.anim ? '<span class="vdx-pop">' + nOk + '</span>' : nOk) + ' / ' + total + '</span></div><div class="vdx-blocks" aria-hidden="true">' +
       Array.from({ length: 20 }, (_, k) => '<i' + (k < on ? ' class="on"' : '') + '></i>').join('') + '</div>' +
-      '<div class="vdx-tiers">' + NIV_ORD.map((n, k) => '<div><b style="color:' + col(n) + '">' + tiers[k] + '</b>' + (n === 'legende' ? 'légende' : n) + '</div>').join('') + '</div></div>';
+      '<div class="vdx-tiers">' + NIV_ORD.map((n, k) => '<div><b class="' + (ui.anim && Q.some((q) => isAnim(q) && q.t.niveau === n) ? 'vdx-pop' : '') + '" style="color:' + col(n) + '">' + tiers[k] + '</b>' + (n === 'legende' ? 'légende' : n) + '</div>').join('') + '</div></div>';
     h += '<h2 class="vdx-h2">▶ QUÊTES EN COURS</h2><div class="vdx-list">' +
       (enCours.length ? enCours.map((q) => rowHTML(q, true)).join('') : '<p class="vdx-empty">Toutes les quêtes commencées sont terminées. Bravo !</p>') + '</div>';
     h += '</div><div class="vdx-main"><h2 class="vdx-h2" style="margin-top:0">▶ TOUTES LES QUÊTES</h2>';
@@ -282,9 +287,10 @@
     const left = Q.length - done.length;
     let h = '<div class="vdx-cab"><div class="vdx-cab-h"><span>ARMOIRE À TROPHÉES</span><span>' + done.length + '</span></div>';
     h += '<div class="vdx-cab-grid" role="img" aria-label="' + done.length + ' trophées débloqués sur ' + Q.length + '">';
+    let nd = 0;
     done.forEach((q) => {
-      const isNew = q.quand.date === lastDate;
-      h += '<span class="vdx-cab-t' + (isNew ? ' is-new' : '') + '" style="background:' + col(q.t.niveau) + '" title="' + esc(q.nom) + '">' + svg(q.icon, '#12101F') + '</span>';
+      const isNew = q.quand.date === lastDate, drop = isAnim(q);
+      h += '<span class="vdx-cab-t' + (isNew ? ' is-new' : '') + (drop ? ' is-drop' : '') + '" style="background:' + col(q.t.niveau) + (drop ? ';animation-delay:' + (0.2 + 0.25 * nd++).toFixed(2) + 's,' + (0.8 + 0.25 * nd).toFixed(2) + 's' : '') + '" title="' + esc(q.nom) + '">' + svg(q.icon, '#12101F') + '</span>';
     });
     if (left) h += '<span class="vdx-cab-left">+' + left + '</span>';
     h += '</div>';
@@ -377,7 +383,99 @@
     }
   }
 
+  /* ---------- nouvelles quêtes : écran de déblocage (une seule fois par appareil) ---------- */
+  function seenGet() { try { return JSON.parse(localStorage.getItem('vdx-vus')) || {}; } catch (e) { return {}; } }
+  function seenSet(o) { try { localStorage.setItem('vdx-vus', JSON.stringify(o)); } catch (e) { /* stockage indisponible */ } }
+  function celebrate(root, season, J, Q) {
+    if (ui.view !== 'profil' || ui.celebrated[J] || root.closest('[hidden]') || document.getElementById('vdx-unl')) return;
+    ui.celebrated[J] = true;
+    const lastIdx = season.reduce((a, M, i) => (M.J[J] ? i : a), -1);
+    const lastDate = lastIdx >= 0 ? season[lastIdx].date : null;
+    const S = seenGet();
+    // première visite sur cet appareil : seules les quêtes du dernier match comptent comme nouvelles
+    const seen = new Set(S[J] || Q.filter((q) => q.done && q.quand.date !== lastDate).map((q) => q.t.id));
+    const fresh = Q.filter((q) => q.done && !seen.has(q.t.id))
+      .sort((a, b) => NIV_ORD.indexOf(b.t.niveau) - NIV_ORD.indexOf(a.t.niveau));
+    S[J] = Q.filter((q) => q.done).map((q) => q.t.id);
+    seenSet(S);
+    if (fresh.length) setTimeout(() => openUnlock(fresh, J), 0);
+  }
+  function openUnlock(list, J) {
+    let k = 0;
+    const wrap = document.createElement('div');
+    wrap.id = 'vdx-unl';
+    document.body.appendChild(wrap);
+    const finish = () => {
+      wrap.remove();
+      document.removeEventListener('keydown', onEsc);
+      ui.anim = new Set(list.map((q) => q.t.id));
+      render();
+      ui.anim = null;
+      const r = document.getElementById(ROOT_ID); if (r) r.scrollIntoView({ block: 'start' });
+    };
+    const onEsc = (e) => { if (e.key === 'Escape') finish(); };
+    document.addEventListener('keydown', onEsc);
+    const step = () => {
+      const q = list[k], c = NIV_HEX[q.t.niveau], last = k === list.length - 1;
+      const fam = (CAT.familles.find((f) => f.id === q.t.famille) || { nom: '' }).nom;
+      const rays = [0, 45, 90, 135, 180, 225, 270, 315].map((a) => '<path d="M120 120 112 0h16Z" transform="rotate(' + a + ' 120 120)"></path>').join('');
+      const conf = Array.from({ length: 26 }, (_, i) => '<i class="vdx-unl-c" style="left:' + ((i * 37) % 100) + '%;width:' + (i % 3 ? 6 : 10) + 'px;height:' + (i % 3 ? 6 : 10) + 'px;background:' +
+        ['#FFD447', '#3DE0E8', '#FF4FA3', '#B46CFF', '#EDEBFA'][i % 5] + ';animation-delay:' + (0.9 + ((i * 7) % 10) / 12).toFixed(2) + 's"></i>').join('');
+      wrap.innerHTML = '<div class="vdx vdx-unl" role="dialog" aria-modal="true" aria-labelledby="vdx-ut" aria-describedby="vdx-ud">' +
+        '<div class="vdx-unl-in">' +
+        '<p class="vdx-unl-k">' + esc(J.toUpperCase()) + (list.length > 1 ? ' · ' + (k + 1) + '/' + list.length : '') + '</p>' +
+        '<h2 class="vdx-unl-t" id="vdx-ut">QUÊTE<br>DÉBLOQUÉE !</h2>' +
+        '<div class="vdx-unl-stage"><svg class="vdx-unl-rays" viewBox="0 0 240 240" aria-hidden="true" style="fill:' + c + '">' + rays + '</svg>' +
+        '<div class="vdx-unl-tile" style="background:' + c + '">' + svg(q.icon, '#12101F') + '</div></div>' +
+        '<p class="vdx-unl-tag" style="color:' + c + '">' + NIV_LAB[q.t.niveau] + ' · ' + esc(fam.toUpperCase()) + '</p>' +
+        '<h3 class="vdx-unl-n" style="color:' + c + '">' + esc(q.nom.toUpperCase()) + '</h3>' +
+        '<p class="vdx-unl-a" id="vdx-ud">' + esc(q.acc) + '</p>' +
+        '<div class="vdx-unl-btns"><button type="button" class="vdx-back" data-next>' + (last ? 'CONTINUER' : 'QUÊTE SUIVANTE ▸') + '</button>' +
+        (list.length > 1 && !last ? '<button type="button" class="vdx-unl-skip" data-skip>Tout passer</button>' : '') + '</div></div>' +
+        conf + '<div class="vdx-unl-flash" aria-hidden="true"></div></div>';
+      wrap.querySelector('[data-next]').addEventListener('click', () => { if (last) finish(); else { k++; step(); } });
+      const sk = wrap.querySelector('[data-skip]'); if (sk) sk.addEventListener('click', finish);
+      wrap.querySelector('[data-next]').focus();
+    };
+    step();
+  }
+
+  /* ---------- quêtes débloquées pendant un match (bandeau du dashboard, comptes rendus) ---------- */
+  function unlockedAt(matchId, season) {
+    if (!CAT || !ICO) return null;
+    if (!season) {
+      const d = typeof dash !== 'undefined' && dash.data('stats');
+      if (!d || d.status !== 'ok') return null;
+      season = buildSeason(d.data);
+    }
+    const i = season.findIndex((M) => M.id === matchId);
+    if (i < 0) return [];
+    const out = [];
+    Object.keys(season[i].J).sort((a, b) => a.localeCompare(b, 'fr')).forEach((j) => {
+      const { res } = evaluate(season, j);
+      CAT.trophees.filter((t) => res[t.id] === i)
+        .sort((a, b) => NIV_ORD.indexOf(b.niveau) - NIV_ORD.indexOf(a.niveau))
+        .forEach((t) => out.push({ joueur: j, id: t.id, nom: t.nom, niveau: t.niveau, couleur: NIV_HEX[t.niveau], icone: svg(t.id, '#12101F') }));
+    });
+    return out;
+  }
+  function drawTicker(season) {
+    const b = document.getElementById('vdx-tick');
+    if (!b || !season.length) return;
+    const L = unlockedAt(season[season.length - 1].id, season) || [];
+    if (!L.length) { b.hidden = true; return; }
+    const sig = L.map((x) => x.joueur + x.id).join('|');
+    if (b.dataset.sig === sig) return;
+    b.dataset.sig = sig;
+    const items = (dup) => L.map((x) => '<span class="vdx-tick-i' + dup + '"><i style="background:' + x.couleur + '"></i>' + esc(x.joueur.toUpperCase()) + ' : DÉBLOQUÉ « ' + esc(x.nom) + ' »</span>').join('');
+    b.setAttribute('aria-label', 'Quêtes débloquées au dernier match : ' + L.map((x) => x.joueur + ' : débloqué « ' + x.nom + ' »').join(', ') + '. Ouvrir le Volleydex.');
+    b.innerHTML = '<span class="vdx-tick-tr" aria-hidden="true" style="animation-duration:' + Math.max(12, L.length * 5) + 's">' + items('') + items(' is-dup') + '</span>';
+    b.hidden = false;
+  }
+  const tk = document.getElementById('vdx-tick');
+  if (tk) tk.addEventListener('click', () => { const t = document.querySelector('.lx-tab[data-tab="dex"]'); if (t) { t.click(); t.scrollIntoView({ block: 'start' }); } });
+
   if (typeof dash !== 'undefined') dash.onData(render);
   document.addEventListener('click', (e) => { const b = e.target.closest && e.target.closest('.lx-tab[data-tab="dex"]'); if (b) render(); });
-  window.VOLLEYDEX = { buildSeason, evaluate, metrics, get catalogue() { return CAT; } };
+  window.VOLLEYDEX = { buildSeason, evaluate, metrics, unlockedAt, get catalogue() { return CAT; } };
 })();
