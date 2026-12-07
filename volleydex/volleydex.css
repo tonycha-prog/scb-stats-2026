@@ -109,6 +109,9 @@
 .vdx-cab-grid{--t:26px;--g:5px;display:flex;flex-wrap:wrap;gap:var(--g);align-content:flex-start;
   background:repeating-linear-gradient(to bottom,transparent 0,transparent calc(var(--t) + 1px),var(--pink) calc(var(--t) + 1px),var(--pink) calc(var(--t) + 3px),transparent calc(var(--t) + 3px),transparent calc(var(--t) + var(--g)));padding-bottom:2px}
 .vdx-cab-t{width:var(--t);height:var(--t);display:flex;align-items:center;justify-content:center;flex:none}
+button.vdx-cab-t{border:0;padding:0;margin:0;cursor:pointer;color:inherit;font:inherit}
+button.vdx-cab-t:hover{outline:2px solid var(--fg);outline-offset:1px}
+button.vdx-cab-t:focus-visible{outline:2px solid var(--cyan);outline-offset:2px}
 .vdx-cab-t svg{width:19px;height:19px;display:block}
 .vdx-cab-t.is-new{box-shadow:0 0 0 2px var(--bg),0 0 0 4px var(--cyan)}
 .vdx-cab-left{height:var(--t);padding:0 8px;display:flex;align-items:center;font-family:var(--px);font-size:8px;color:var(--dim);border:2px dashed var(--line)}

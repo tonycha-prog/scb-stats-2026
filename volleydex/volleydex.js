@@ -274,7 +274,7 @@
       ui.closed[b.dataset.w] = !ui.closed[b.dataset.w]; render();
       const nb = document.querySelector('.vdx-wbtn[data-w="' + b.dataset.w + '"]'); if (nb) nb.focus();
     }));
-    root.querySelectorAll('.vdx-row').forEach((b) => b.addEventListener('click', () => openSheet(b.dataset.q, b)));
+    root.querySelectorAll('.vdx-row, .vdx-cab-t').forEach((b) => b.addEventListener('click', () => openSheet(b.dataset.q, b)));
   }
 
   /* ---------- armoire : les trophées débloqués, du plus rare au plus courant ---------- */
@@ -286,11 +286,11 @@
     const nNew = done.filter((q) => q.quand.date === lastDate).length;
     const left = Q.length - done.length;
     let h = '<div class="vdx-cab"><div class="vdx-cab-h"><span>ARMOIRE À TROPHÉES</span><span>' + done.length + '</span></div>';
-    h += '<div class="vdx-cab-grid" role="img" aria-label="' + done.length + ' trophées débloqués sur ' + Q.length + '">';
+    h += '<div class="vdx-cab-grid" role="group" aria-label="' + done.length + ' trophées débloqués sur ' + Q.length + '">';
     let nd = 0;
     done.forEach((q) => {
       const isNew = q.quand.date === lastDate, drop = isAnim(q);
-      h += '<span class="vdx-cab-t' + (isNew ? ' is-new' : '') + (drop ? ' is-drop' : '') + '" style="background:' + col(q.t.niveau) + (drop ? ';animation-delay:' + (0.2 + 0.25 * nd++).toFixed(2) + 's,' + (0.8 + 0.25 * nd).toFixed(2) + 's' : '') + '" title="' + esc(q.nom) + '">' + svg(q.icon, '#12101F') + '</span>';
+      h += '<button type="button" class="vdx-cab-t' + (isNew ? ' is-new' : '') + (drop ? ' is-drop' : '') + '" style="background:' + col(q.t.niveau) + (drop ? ';animation-delay:' + (0.2 + 0.25 * nd++).toFixed(2) + 's,' + (0.8 + 0.25 * nd).toFixed(2) + 's' : '') + '" data-q="' + q.t.id + '" title="' + esc(q.nom) + '" aria-label="' + esc(q.nom) + '">' + svg(q.icon, '#12101F') + '</button>';
     });
     if (left) h += '<span class="vdx-cab-left">+' + left + '</span>';
     h += '</div>';
@@ -378,7 +378,7 @@
     w.remove();
     document.removeEventListener('keydown', onKey);
     if (restore && ui.lastFocus) {
-      const sel = document.querySelector('.vdx-row[data-q="' + ui.lastFocus.dataset.q + '"]');
+      const sel = document.querySelector('.' + ui.lastFocus.classList[0] + '[data-q="' + ui.lastFocus.dataset.q + '"]');
       (sel || ui.lastFocus).focus();
     }
   }
