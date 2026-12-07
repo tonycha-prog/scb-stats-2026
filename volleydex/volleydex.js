@@ -467,9 +467,20 @@
     const sig = L.map((x) => x.joueur + x.id).join('|');
     if (b.dataset.sig === sig) return;
     b.dataset.sig = sig;
-    const items = (dup) => L.map((x) => '<span class="vdx-tick-i' + dup + '"><i style="background:' + x.couleur + '"></i>' + esc(x.joueur.toUpperCase()) + ' : DÉBLOQUÉ « ' + esc(x.nom) + ' »</span>').join('');
+    // une quête à la fois (un défilement continu de toutes les quêtes devenait trop large pour les téléphones)
+    const lines = L.map((x) => '<i style="background:' + x.couleur + '"></i><span>' + esc(x.joueur.toUpperCase()) + ' : DÉBLOQUÉ « ' + esc(x.nom) + ' »</span>');
     b.setAttribute('aria-label', 'Quêtes débloquées au dernier match : ' + L.map((x) => x.joueur + ' : débloqué « ' + x.nom + ' »').join(', ') + '. Ouvrir le Volleydex.');
-    b.innerHTML = '<span class="vdx-tick-tr" aria-hidden="true" style="animation-duration:' + Math.max(12, L.length * 5) + 's">' + items('') + items(' is-dup') + '</span>';
+    b.innerHTML = '<span class="vdx-tick-i" aria-hidden="true"></span><span class="vdx-tick-n" aria-hidden="true"></span>';
+    const it = b.querySelector('.vdx-tick-i'), n = b.querySelector('.vdx-tick-n');
+    let k = 0;
+    const show = () => {
+      it.innerHTML = lines[k];
+      n.textContent = L.length > 1 ? (k + 1) + '/' + L.length : '';
+      it.classList.remove('is-in'); void it.offsetWidth; it.classList.add('is-in');
+    };
+    clearInterval(b._vdxT);
+    show();
+    if (L.length > 1) b._vdxT = setInterval(() => { if (b.matches(':hover,:focus-visible')) return; k = (k + 1) % L.length; show(); }, 3500);
     b.hidden = false;
   }
   const tk = document.getElementById('vdx-tick');

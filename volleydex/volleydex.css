@@ -161,16 +161,15 @@
 @keyframes vdx-stamp{0%{transform:translateY(-280px) scale(1.7)}55%{transform:translateY(0) scale(1.2)}70%{transform:scale(.9)}85%{transform:scale(1.05)}100%{transform:scale(1)}}
 @keyframes vdx-shake{0%,100%{transform:none}25%{transform:translate(-6px,3px)}50%{transform:translate(5px,-4px)}75%{transform:translate(-3px,2px)}}
 @keyframes vdx-rise{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
-/* bandeau du dashboard : quêtes débloquées au dernier match */
-.vdx-tick{all:unset;box-sizing:border-box;cursor:pointer;display:block;width:100%;overflow:hidden;white-space:nowrap;margin:0 0 var(--cds-gap-md,16px);background:#FFD447;color:#12101F;border-top:3px solid #FF4FA3;border-bottom:3px solid #FF4FA3;font-family:'Press Start 2P',ui-monospace,monospace;font-size:9px;line-height:1.6}
+/* bandeau du dashboard : quêtes débloquées au dernier match, une à la fois */
+.vdx-tick{all:unset;box-sizing:border-box;cursor:pointer;display:flex;align-items:center;gap:10px;width:100%;min-height:48px;padding:8px 12px;overflow:hidden;margin:0 0 var(--cds-gap-md,16px);background:#FFD447;color:#12101F;border-top:3px solid #FF4FA3;border-bottom:3px solid #FF4FA3;font-family:'Press Start 2P',ui-monospace,monospace;font-size:9px;line-height:1.7}
 .vdx-tick[hidden]{display:none}
 .vdx-tick:focus-visible{outline:3px solid #3DE0E8;outline-offset:2px}
-.vdx-tick-tr{display:inline-flex;padding:11px 0}
-.vdx-tick-i{display:inline-flex;align-items:center;gap:8px;padding-right:40px}
+.vdx-tick-i{flex:1;min-width:0;display:flex;align-items:center;gap:10px}
 .vdx-tick-i i{width:10px;height:10px;flex:none;box-shadow:0 0 0 2px #12101F}
-@media (prefers-reduced-motion:no-preference){.vdx-tick-tr{animation:vdx-tick 20s linear infinite}.vdx-tick:hover .vdx-tick-tr,.vdx-tick:focus-visible .vdx-tick-tr{animation-play-state:paused}}
-@media (prefers-reduced-motion:reduce){.vdx-tick{white-space:normal}.vdx-tick-tr{flex-wrap:wrap;padding:8px 10px}.vdx-tick-i{padding-right:20px}.vdx-tick-i.is-dup{display:none}}
-@keyframes vdx-tick{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+.vdx-tick-n{flex:none;font-size:8px;opacity:.7}
+@media (prefers-reduced-motion:no-preference){.vdx-tick-i.is-in{animation:vdx-tick-in .35s steps(4) both}}
+@keyframes vdx-tick-in{from{transform:translateY(100%);opacity:0}to{transform:none;opacity:1}}
 /* comptes rendus : quêtes débloquées pendant le match */
 .vdx-cr{list-style:none;margin:8px 0 0;padding:0;display:flex;flex-direction:column;gap:8px}
 .vdx-cr li{display:flex;flex-direction:column;align-items:flex-start;gap:6px}
