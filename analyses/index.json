@@ -438,6 +438,79 @@
      "axe": "Varier ses attaques face au bloc : placer, feinter, jouer les mains vers l'extérieur."
     }
    ]
+  },
+  {
+   "match_id": 8,
+   "adversaire": "Hainneville",
+   "date": "2026-12-05",
+   "genere_le": "2026-12-07",
+   "masque": false,
+   "titre": "Victoire nette contre Hainneville : service, attaque et défense au rendez-vous",
+   "equipe": [
+    "Victoire 3–0 à la maison contre Hainneville (25–13, 25–17, 25–14), qui arrivait 11e de la poule. Un match maîtrisé du début à la fin.",
+    "Bilan points et fautes : 54 points marqués pour 19 fautes, soit 2,8 point par faute, contre 1,5 avant. On a marqué bien plus qu'on n'a donné.",
+    "Au service, on a mis la pression : 42 % de nos services ont gêné l'adversaire, contre 23 % sur les matchs d'avant.",
+    "En défense, beaucoup moins de ballons perdus : 16 % de défenses manquées, contre 31 % avant."
+   ],
+   "points_forts": [
+    "18,0 points directs par set (service, attaque et bloc), notre meilleur chiffre de la saison.",
+    "Une attaque efficace : 35 % de nos attaques ont marqué (contre 25 % avant), avec peu d'attaques fautives (8 %).",
+    "Des ballons remontés : 84 % de nos défenses sont restées jouables, contre 69 % avant."
+   ],
+   "saison": [
+    "Notre bilan points et fautes remonte bien : 1,1 point par faute contre Caen la Mer, 2,8 cette fois.",
+    "Les points directs par set aussi : 14,3 contre Hérouville, 8,3 contre Caen la Mer, puis 18,0 contre Hainneville.",
+    "On est 7e sur 11 avec 8 points. Prochain rendez-vous à l'extérieur contre Saint-Lô, 8e de la poule."
+   ],
+   "focus": {
+    "titre": "Un service qui gêne, sans faute",
+    "pourquoi": "C'est le seul chiffre qui a moins bien marché : 11 % de services qui partent dans le filet ou dehors, contre 8 % avant. Et ça dure depuis quelques matchs : 12 % contre Coutances, puis 12 % et 14 %. Notre service gêne l'adversaire : gardons cette force sans lui offrir de points.",
+    "exercice": "Le jeu « cible et sécurité » : chacun sert à tour de rôle vers une zone marquée au sol. Un service dans la cible rapporte des points à l'équipe, un service dans le terrain en rapporte aussi, une faute en retire. Avant chaque service, on prend une petite routine (respirer, regarder la cible, frapper). L'équipe essaie de battre son record à chaque série."
+   },
+   "joueurs": [
+    {
+     "joueur": "Antoine",
+     "super_pouvoir": "Aucun ballon perdu en défense",
+     "point_fort": "Toutes ses défenses sont restées jouables : 100 % (contre 78 % avant). En attaque, 30 % de ses attaques ont marqué, avec très peu d'attaques fautives (3 %).",
+     "axe": "Garder la pression au service tout en sécurisant sa mise en jeu."
+    },
+    {
+     "joueur": "Baptiste",
+     "super_pouvoir": "Zéro cadeau, que des points",
+     "point_fort": "9 points marqués pour 1 faute, et 44 % de ses attaques ont marqué (contre 21 % avant).",
+     "axe": "Bien placer ses appuis en réception pour envoyer le ballon pile sur le passeur."
+    },
+    {
+     "joueur": "Lysandre",
+     "super_pouvoir": "Des relances pile au bon endroit",
+     "point_fort": "80 % de ses relances sont arrivées pile sur le passeur (contre 56 % avant), et 36 % de ses attaques ont marqué.",
+     "axe": "Chercher un service plus sûr, avec une routine calme avant de frapper."
+    },
+    {
+     "joueur": "Nico",
+     "super_pouvoir": "Le service qui fait trembler",
+     "point_fort": "43 % de ses services ont mis l'adversaire en difficulté (contre 21 % avant), sans aucune faute au service.",
+     "axe": "Continuer à lever les bras au filet pour toucher plus de ballons au bloc."
+    },
+    {
+     "joueur": "Olivier",
+     "super_pouvoir": "Le joker qui fait tout",
+     "point_fort": "42 % de ses attaques ont marqué (contre 12 % avant), et au filet : 1,7 blocs par set, contre 0,5 avant.",
+     "axe": "Garder cette envie au service et en attaque d'un match à l'autre."
+    },
+    {
+     "joueur": "Théophane",
+     "super_pouvoir": "Des mains en or derrière",
+     "point_fort": "Aucune réception manquée, et 56 % de réceptions réussies, c'est-à-dire envoyées pile sur le passeur (contre 40 % avant). En défense : 73 % de défenses ok, contre 42 % avant.",
+     "axe": "Oser prendre sa chance en attaque quand le ballon arrive dans ses mains."
+    },
+    {
+     "joueur": "Tony",
+     "super_pouvoir": "Les bras levés au filet",
+     "point_fort": "1,3 blocs par set (contre 0,3 avant), et moins d'attaques fautives : 18 %, contre 24 % avant.",
+     "axe": "Sécuriser sa mise en jeu au service avec une routine simple."
+    }
+   ]
   }
  ]
 }
