@@ -624,9 +624,22 @@
    "entrainement": "reception"
   },
   {
-   "id": "pal_rec3",
+   "id": "pal_rec2b",
    "famille": "paliers",
    "niveau": "or",
+   "nom": "Attrape-tout",
+   "accomplissement": "70 réceptions parfaites dans la saison",
+   "regle": {
+    "type": "cumul",
+    "metrique": "rec_plus",
+    "seuil": 70
+   },
+   "entrainement": "reception"
+  },
+  {
+   "id": "pal_rec3",
+   "famille": "paliers",
+   "niveau": "legende",
    "nom": "Aimant à ballons",
    "accomplissement": "100 réceptions parfaites dans la saison",
    "regle": {
@@ -741,9 +754,22 @@
    "entrainement": "maitrise"
   },
   {
-   "id": "pal_pos3",
+   "id": "pal_pos2b",
    "famille": "paliers",
    "niveau": "or",
+   "nom": "Groupe électrogène",
+   "accomplissement": "550 actions positives dans la saison",
+   "regle": {
+    "type": "cumul",
+    "metrique": "positifs",
+    "seuil": 550
+   },
+   "entrainement": "maitrise"
+  },
+  {
+   "id": "pal_pos3",
+   "famille": "paliers",
+   "niveau": "legende",
    "nom": "Centrale nucléaire",
    "accomplissement": "750 actions positives dans la saison",
    "regle": {

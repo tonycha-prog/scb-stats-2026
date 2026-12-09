@@ -37,7 +37,7 @@ Le dépôt GitHub `tonycha-prog/scb-stats-2026` est publié automatiquement par 
 
 ## Volleydex (onglet de trophées, style arcade)
 
-- Fichiers : `volleydex/trophees.json` (catalogue : 68 trophées, 10 familles, seuils, fiches d'entraînement), `volleydex/icones.json` (une icône par trophée, game-icons.net, licence CC BY 3.0 : garder la mention en bas de l'onglet), `volleydex/volleydex.js` (calcul + affichage), `volleydex/volleydex.css`.
+- Fichiers : `volleydex/trophees.json` (catalogue : 70 trophées, 10 familles, seuils, fiches d'entraînement), `volleydex/icones.json` (une icône par trophée, game-icons.net, licence CC BY 3.0 : garder la mention en bas de l'onglet), `volleydex/volleydex.js` (calcul + affichage), `volleydex/volleydex.css`.
 - Tout est calculé à chaque chargement depuis `stats_par_set` (aucun trophée stocké). Présent à un match = au moins une ligne de stats dans ce match.
 - « Mieux classé » : rang de l'adversaire et le nôtre à la veille du match, champs `rang_adv` / `notre_rang` des matchs de `calendrier/ffvb.json` (sinon classement courant). Les remplir à chaque mise à jour du classement.
 - Seuils calibrés le 01/12/2026 sur 7 matchs + simulation de fin de saison : ~40 % des trophées aujourd'hui pour les plus actifs, 47 à 75 % en fin de saison. Si c'est trop facile, ajouter des niveaux « légende » aux familles qui s'arrêtent à l'or.
