@@ -207,7 +207,9 @@
     const bar = !q.done && !q.hid && q.m ? '<div class="vdx-bar"><i style="width:' + q.pct + '%"></i></div>' : '';
     return '<button type="button" class="vdx-row' + (locked ? ' is-locked' : '') + (active ? ' is-active' : '') + (isAnim(q) ? ' is-flash' : '') + '" data-q="' + q.t.id + '">' +
       '<span class="vdx-ic' + (locked ? ' is-blur' : '') + '" style="background:' + tile + ';box-shadow:inset 0 0 0 2px ' + ring + '">' + svg(q.icon, fill) + '</span>' +
-      '<span class="vdx-body"><span class="vdx-l1"><b>' + esc(q.nom) + '</b><span class="vdx-stat" style="color:' + statCol + '">' + esc(stat) + '</span></span>' +
+      '<span class="vdx-body"><span class="vdx-l1"><b>' + esc(q.nom) +
+      // difficulté d'une quête pas encore obtenue : étiquette texte (les obtenues ont déjà leur tuile colorée)
+      (!q.done && !q.hid ? ' <span class="vdx-niv" style="color:' + col(q.t.niveau) + '">' + NIV_LAB[q.t.niveau] + '</span>' : '') + '</b><span class="vdx-stat" style="color:' + statCol + '">' + esc(stat) + '</span></span>' +
       '<span class="vdx-acc" style="display:block">' + esc(q.acc) + '</span>' + bar + '</span></button>';
   }
 
