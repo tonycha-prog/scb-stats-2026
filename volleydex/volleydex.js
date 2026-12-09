@@ -9,7 +9,7 @@
   const NIV_HEX = { bronze: '#D08A4E', argent: '#C8D3E0', or: '#FFD447', legende: '#B46CFF' };
   const RANGS = [[0, 'Recrue'], [10, 'Espoir'], [20, 'Titulaire'], [35, 'Cadre'], [50, 'Capitaine'], [60, 'Légende du club']];
   let CAT = null, ICO = null, CAL = null, loadErr = false;
-  const ui = { joueur: null, closed: {}, sel: null, lastFocus: null, view: 'profil', celebrated: {}, anim: null };
+  const ui = { joueur: null, closed: {}, sel: null, lastFocus: null, view: 'profil', celebrated: {}, anim: null, niv: null };
   try { ui.joueur = localStorage.getItem('vdx-joueur'); } catch (e) { /* stockage indisponible */ }
 
   Promise.all([
@@ -177,6 +177,8 @@
   const dm = (d) => { const x = new Date(d); return isNaN(x) ? '' : String(x.getUTCDate()).padStart(2, '0') + '/' + String(x.getUTCMonth() + 1).padStart(2, '0'); };
   const svg = (id, fill) => '<svg viewBox="0 0 512 512" aria-hidden="true" focusable="false"><path fill="' + fill + '" d="' + ICO.icones[id] + '"></path></svg>';
   const col = (niv) => 'var(--' + niv + ')';
+  // les trophées secrets gardent leur propre couleur, pour bien ressortir dans l'armoire
+  const qcol = (q) => (q.t.secret ? 'var(--pink)' : col(q.t.niveau));
 
   function quests(season, joueur) {
     const { res, prog } = evaluate(season, joueur);
@@ -197,11 +199,11 @@
 
   function rowHTML(q, active) {
     const locked = !q.done && !active;
-    const ring = q.done ? col(q.t.niveau) : active ? 'var(--cyan)' : 'var(--line)';
-    const tile = q.done ? col(q.t.niveau) : 'var(--bg)';
+    const ring = q.done ? qcol(q) : active ? 'var(--cyan)' : 'var(--line)';
+    const tile = q.done ? qcol(q) : 'var(--bg)';
     const fill = q.done ? '#12101F' : active ? '#3DE0E8' : '#5A5385';
     const stat = q.done ? '✓ ' + dm(q.quand.date) : q.hid ? '' : q.m ? q.c + '/' + q.m : 'record ' + q.c;
-    const statCol = q.done ? col(q.t.niveau) : active ? 'var(--cyan)' : 'var(--dim)';
+    const statCol = q.done ? qcol(q) : active ? 'var(--cyan)' : 'var(--dim)';
     const bar = !q.done && !q.hid && q.m ? '<div class="vdx-bar"><i style="width:' + q.pct + '%"></i></div>' : '';
     return '<button type="button" class="vdx-row' + (locked ? ' is-locked' : '') + (active ? ' is-active' : '') + (isAnim(q) ? ' is-flash' : '') + '" data-q="' + q.t.id + '">' +
       '<span class="vdx-ic' + (locked ? ' is-blur' : '') + '" style="background:' + tile + ';box-shadow:inset 0 0 0 2px ' + ring + '">' + svg(q.icon, fill) + '</span>' +
@@ -259,18 +261,36 @@
     h += '<h2 class="vdx-h2">▶ QUÊTES EN COURS</h2><div class="vdx-list">' +
       (enCours.length ? enCours.map((q) => rowHTML(q, true)).join('') : '<p class="vdx-empty">Toutes les quêtes commencées sont terminées. Bravo !</p>') + '</div>';
     h += '</div><div class="vdx-main"><h2 class="vdx-h2" style="margin-top:0">▶ TOUTES LES QUÊTES</h2>';
+    // filtre par difficulté (les secrets pas encore trouvés restent cachés, même filtrés)
+    h += '<div class="vdx-filt" role="group" aria-label="Filtrer les quêtes par difficulté">' +
+      [[null, 'TOUTES']].concat(NIV_ORD.map((n) => [n, NIV_LAB[n]])).map(([n, l]) => {
+        const qn = n ? Q.filter((q) => q.t.niveau === n && !q.hid) : Q;
+        return '<button type="button" class="vdx-fb" data-n="' + (n || '') + '" aria-pressed="' + (ui.niv === n) + '">' +
+          (n ? '<i style="background:' + col(n) + '"></i>' : '') + l + ' <span>' + qn.filter((q) => q.done).length + '/' + qn.length + '</span></button>';
+      }).join('') + '</div>';
+    let shown = 0;
     CAT.familles.forEach((f) => {
-      const qs = Q.filter((q) => q.t.famille === f.id), open = !ui.closed[f.id];
+      const qs = Q.filter((q) => q.t.famille === f.id && (!ui.niv || (q.t.niveau === ui.niv && !q.hid)));
+      if (ui.niv && !qs.length) return;
+      shown += qs.length;
+      const open = ui.niv ? true : !ui.closed[f.id];
       h += '<div class="vdx-world"><button type="button" class="vdx-wbtn" data-w="' + f.id + '" aria-expanded="' + open + '"><span class="ch">' + (open ? '▼' : '▶') + '</span>' +
         '<span class="nm">' + esc(f.nom.toUpperCase()) + '</span><span class="ct">' + qs.filter((q) => q.done).length + '/' + qs.length + '</span></button>' +
         (open ? '<div class="vdx-wlist">' + qs.map((q) => rowHTML(q, false)).join('') + '</div>' : '') + '</div>';
     });
+    if (ui.niv && !shown) h += '<p class="vdx-empty">Aucune quête visible à ce niveau.</p>';
     h += '<p class="vdx-credit">Les trophées se débloquent à partir des stats saisies après chaque match. Icônes : <a href="https://game-icons.net" target="_blank" rel="noopener">game-icons.net</a>, licence CC BY 3.0.</p>';
     h += '</div></div></div>';
     root.innerHTML = h;
 
     bindCommon(root);
+    root.querySelectorAll('.vdx-fb').forEach((b) => b.addEventListener('click', () => {
+      const n = b.dataset.n || null;
+      ui.niv = ui.niv === n ? null : n; render();
+      const nb = document.querySelector('.vdx-fb[data-n="' + (ui.niv || '') + '"]'); if (nb) nb.focus();
+    }));
     root.querySelectorAll('.vdx-wbtn').forEach((b) => b.addEventListener('click', () => {
+      if (ui.niv) return;
       ui.closed[b.dataset.w] = !ui.closed[b.dataset.w]; render();
       const nb = document.querySelector('.vdx-wbtn[data-w="' + b.dataset.w + '"]'); if (nb) nb.focus();
     }));
@@ -282,7 +302,7 @@
     const done = Q.filter((q) => q.done);
     const lastIdx = season.reduce((a, M, i) => (M.J[J] ? i : a), -1);
     const lastDate = lastIdx >= 0 ? season[lastIdx].date : null;
-    done.sort((a, b) => NIV_ORD.indexOf(b.t.niveau) - NIV_ORD.indexOf(a.t.niveau) || new Date(a.quand.date) - new Date(b.quand.date));
+    done.sort((a, b) => !!b.t.secret - !!a.t.secret || NIV_ORD.indexOf(b.t.niveau) - NIV_ORD.indexOf(a.t.niveau) || new Date(a.quand.date) - new Date(b.quand.date));
     const nNew = done.filter((q) => q.quand.date === lastDate).length;
     const left = Q.length - done.length;
     let h = '<div class="vdx-cab"><div class="vdx-cab-h"><span>ARMOIRE À TROPHÉES</span><span>' + done.length + '</span></div>';
@@ -290,7 +310,7 @@
     let nd = 0;
     done.forEach((q) => {
       const isNew = q.quand.date === lastDate, drop = isAnim(q);
-      h += '<button type="button" class="vdx-cab-t' + (isNew ? ' is-new' : '') + (drop ? ' is-drop' : '') + '" style="background:' + col(q.t.niveau) + (drop ? ';animation-delay:' + (0.2 + 0.25 * nd++).toFixed(2) + 's,' + (0.8 + 0.25 * nd).toFixed(2) + 's' : '') + '" data-q="' + q.t.id + '" title="' + esc(q.nom) + '" aria-label="' + esc(q.nom) + '">' + svg(q.icon, '#12101F') + '</button>';
+      h += '<button type="button" class="vdx-cab-t' + (isNew ? ' is-new' : '') + (drop ? ' is-drop' : '') + (q.t.secret ? ' is-secret' : '') + '" style="background:' + qcol(q) + (drop ? ';animation-delay:' + (0.2 + 0.25 * nd++).toFixed(2) + 's,' + (0.8 + 0.25 * nd).toFixed(2) + 's' : '') + '" data-q="' + q.t.id + '" title="' + esc(q.nom) + (q.t.secret ? ' (secret)' : '') + '" aria-label="' + esc(q.nom) + (q.t.secret ? ', trophée secret' : '') + '">' + svg(q.icon, '#12101F') + '</button>';
     });
     if (left) h += '<span class="vdx-cab-left">+' + left + '</span>';
     h += '</div>';
@@ -345,8 +365,8 @@
     ui.lastFocus = from || null;
     const fam = CAT.familles.find((f) => f.id === q.t.famille).nom;
     const F = CAT.entrainements[q.t.entrainement] || { conseil: '', exercices: [] };
-    const tile = q.done ? col(q.t.niveau) : 'var(--bg)';
-    const ring = q.done ? col(q.t.niveau) : 'var(--cyan)';
+    const tile = q.done ? qcol(q) : 'var(--bg)';
+    const ring = q.done ? qcol(q) : 'var(--cyan)';
     let h = '<div class="vdx vdx-modal" role="dialog" aria-modal="true" aria-labelledby="vdx-st" style="padding:0;border-radius:0;background:transparent">' +
       '<button type="button" class="vdx-shade" aria-label="Fermer la fiche" data-close></button>' +
       '<div class="vdx-sheet" style="box-shadow:0 0 0 4px ' + ring + '">' +
@@ -416,7 +436,7 @@
     const onEsc = (e) => { if (e.key === 'Escape') finish(); };
     document.addEventListener('keydown', onEsc);
     const step = () => {
-      const q = list[k], c = NIV_HEX[q.t.niveau], last = k === list.length - 1;
+      const q = list[k], c = q.t.secret ? '#FF4FA3' : NIV_HEX[q.t.niveau], last = k === list.length - 1;
       const fam = (CAT.familles.find((f) => f.id === q.t.famille) || { nom: '' }).nom;
       const rays = [0, 45, 90, 135, 180, 225, 270, 315].map((a) => '<path d="M120 120 112 0h16Z" transform="rotate(' + a + ' 120 120)"></path>').join('');
       const conf = Array.from({ length: 26 }, (_, i) => '<i class="vdx-unl-c" style="left:' + ((i * 37) % 100) + '%;width:' + (i % 3 ? 6 : 10) + 'px;height:' + (i % 3 ? 6 : 10) + 'px;background:' +
@@ -455,7 +475,7 @@
       const { res } = evaluate(season, j);
       CAT.trophees.filter((t) => res[t.id] === i)
         .sort((a, b) => NIV_ORD.indexOf(b.niveau) - NIV_ORD.indexOf(a.niveau))
-        .forEach((t) => out.push({ joueur: j, id: t.id, nom: t.nom, niveau: t.niveau, couleur: NIV_HEX[t.niveau], icone: svg(t.id, '#12101F') }));
+        .forEach((t) => out.push({ joueur: j, id: t.id, nom: t.nom, niveau: t.niveau, couleur: t.secret ? '#FF4FA3' : NIV_HEX[t.niveau], icone: svg(t.id, '#12101F') }));
     });
     return out;
   }
