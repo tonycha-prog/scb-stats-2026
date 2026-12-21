@@ -466,14 +466,6 @@
    "adversaire": "SPORTING CLUB COUTANCAIS"
   },
   {
-   "journee": 18,
-   "code": "RMB106",
-   "date": "2027-03-06",
-   "heure": "19:00",
-   "lieu": "exterieur",
-   "adversaire": "VOLLEY CLUB HEROUVILLE 2"
-  },
-  {
    "journee": 19,
    "code": "RMB111",
    "date": "2027-03-13",
@@ -496,6 +488,14 @@
    "heure": "21:00",
    "lieu": "domicile",
    "adversaire": "SAINT-LO VOLLEY"
+  },
+  {
+   "journee": 18,
+   "code": "RMB106",
+   "date": "2027-04-04",
+   "heure": "12:00",
+   "lieu": "exterieur",
+   "adversaire": "VOLLEY CLUB HEROUVILLE 2"
   },
   {
    "journee": 22,
