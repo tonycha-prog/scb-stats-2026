@@ -511,6 +511,84 @@
      "axe": "Sécuriser sa mise en jeu au service avec une routine simple."
     }
    ]
+  },
+  {
+   "match_id": 9,
+   "adversaire": "Saint Lô",
+   "date": "2026-12-19",
+   "genere_le": "2026-12-21",
+   "masque": false,
+   "titre": "Victoire à Saint-Lô : une défense qui tient bon, jusqu'au bout du suspense",
+   "equipe": [
+    "Victoire 3–1 chez Saint-Lô, 8e de la poule (25–19, 25–17, 9–25, 25–23). Deux beaux premiers sets, un troisième très compliqué, puis une belle réaction pour finir le travail dans un dernier set serré.",
+    "La défense a fait la différence : 84 % des ballons défendus sont restés jouables, contre 70 % sur les matchs d'avant.",
+    "Bilan points et fautes : 51 points marqués pour 47 fautes, soit 1,1 point par faute, contre 1,6 avant. On reste au-dessus de un, mais on a offert plus de points que d'habitude : 11,8 fautes directes par set, contre 7,3."
+   ],
+   "points_forts": [
+    "Très peu de réceptions manquées : 5 %, contre 13 % avant. C'est notre meilleur chiffre de la saison.",
+    "Des ballons remontés : seulement 16 % de défenses manquées, contre 30 % avant.",
+    "Des points marqués : 12,8 points directs par set (service, attaque et bloc), un peu mieux que d'habitude (11,9)."
+   ],
+   "saison": [
+    "On enchaîne les victoires, après celle contre Hainneville : une belle façon de finir l'année.",
+    "La défense confirme : 54 % de ballons jouables contre Caen la Mer, 84 % contre Hainneville, puis 84 % à Saint-Lô.",
+    "On est 7e sur 11 avec 11 points. Prochain rendez-vous en janvier, à la maison, contre VBC Flérien, 4e de la poule."
+   ],
+   "focus": {
+    "titre": "Attaquer fort, mais garder le ballon dedans",
+    "pourquoi": "16 % de nos attaques sont parties en faute, contre 12 % avant. Ce chiffre revient souvent autour de ce niveau : 14 % contre Hérouville, 13 % contre Caen la Mer. Contre Hainneville, on était descendu à 8 % : on sait donc le faire.",
+    "exercice": "Le jeu « bon ballon, ballon difficile » : le passeur envoie des passes de qualité variée. Sur un bon ballon, l'attaquant frappe fort. Sur un ballon difficile, il joue placé, en feinte ou loin au fond du terrain. Une attaque dans le terrain rapporte un point à l'équipe, une attaque gagnante en rapporte davantage, une faute en retire. L'équipe essaie de battre son record."
+   },
+   "joueurs": [
+    {
+     "joueur": "Antoine",
+     "super_pouvoir": "L'aimant à ballons",
+     "point_fort": "95 % de ses défenses sont restées jouables (contre 80 % avant), et 68 % sont arrivées bien au passeur. Il a aussi marqué 15 points pour 6 fautes.",
+     "axe": "Continuer à viser le passeur sur les relances pour lancer de belles attaques."
+    },
+    {
+     "joueur": "Baptiste",
+     "super_pouvoir": "Le grand bond en défense",
+     "point_fort": "86 % de ses défenses sont restées jouables (contre 55 % avant), et sa réception progresse : 43 % de réussies, contre 23 %.",
+     "axe": "Chercher la zone libre en attaque, en variant entre frappe et ballon placé."
+    },
+    {
+     "joueur": "Domi",
+     "super_pouvoir": "Le jeu propre",
+     "point_fort": "Presque aucun cadeau à l'adversaire : 0,3 faute directe par set, contre 0,8 avant.",
+     "axe": "Oser demander le ballon et prendre sa chance en attaque."
+    },
+    {
+     "joueur": "Lysandre",
+     "super_pouvoir": "La machine à points",
+     "point_fort": "19 points marqués, soit 4,8 par set (contre 3,1 avant). Et au filet : 1,5 blocs par set.",
+     "axe": "Sur les ballons difficiles, choisir une attaque placée pour garder le ballon dans le terrain."
+    },
+    {
+     "joueur": "Nico",
+     "super_pouvoir": "Service sûr, défense solide",
+     "point_fort": "Aucun service perdu, et une défense en progrès : 46 % de ses défenses sont arrivées bien au passeur, contre 39 % avant.",
+     "axe": "Continuer à monter les mains au filet pour toucher plus de ballons au bloc."
+    },
+    {
+     "joueur": "Olivier",
+     "super_pouvoir": "Rien ne tombe par terre",
+     "point_fort": "Toutes ses défenses sont restées jouables : 100 %, contre 69 % avant.",
+     "axe": "Essayer de varier ses attaques : placer dans un coin, feinter, viser le fond du terrain."
+    },
+    {
+     "joueur": "Théophane",
+     "super_pouvoir": "Le gardien du premier ballon",
+     "point_fort": "Très sollicité en réception, et presque rien ne lui échappe : 3 % de réceptions manquées, contre 9 % avant. Toutes ses relances sont arrivées pile sur le passeur.",
+     "axe": "Demander plus de ballons en attaque et tenter sa chance."
+    },
+    {
+     "joueur": "Tony",
+     "super_pouvoir": "L'attaque qui se réveille",
+     "point_fort": "39 % de ses attaques ont marqué, contre 18 % avant. Et au filet : 1,0 bloc par set.",
+     "axe": "Continuer à attaquer avec cette envie, en visant une zone large du terrain."
+    }
+   ]
   }
  ]
 }
